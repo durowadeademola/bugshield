@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Account;
 use App\Models\Program;
 use App\Models\Report;
 use App\Models\Researcher;
@@ -238,10 +239,13 @@ class ResearcherController extends Controller
             ? $researcher->bounties()->where('status', 'pending')->sum('amount')
             : 0;
 
+        $account = Account::where('user_id', Auth::id())->latest()->first();
+
         return Inertia::render('Researcher/Payments/Index', [
-            'bounties' => $bounties,
-            'totalEarned' => $totalEarned,
+            'bounties'      => $bounties,
+            'totalEarned'   => $totalEarned,
             'pendingAmount' => $pendingAmount,
+            'account'       => $account,
         ]);
     }
 

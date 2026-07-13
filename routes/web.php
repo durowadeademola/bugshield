@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AnalystController;
 use App\Http\Controllers\Auth\EmailTwoFactorController;
 use App\Http\Controllers\Auth\TotpTwoFactorController;
@@ -99,6 +100,12 @@ Route::middleware(['auth', 'verified', 'role:researcher'])->group(function () {
     Route::post('/researcher/submissions/{id}/comments', [CommentController::class, 'store'])->name('researcher.submissions.comment');
     Route::get('/researcher/payments', [ResearcherController::class, 'payments'])->name('researcher.payments');
     Route::get('/researcher/leaderboards', [ResearcherController::class, 'leaderboards'])->name('researcher.leaderboards');
+
+    // Bank account management
+    Route::get('/researcher/banks', [AccountController::class, 'getBanks'])->name('researcher.banks');
+    Route::post('/researcher/verify-account', [AccountController::class, 'verifyAccount'])->name('researcher.verify-account');
+    Route::post('/researcher/accounts', [AccountController::class, 'store'])->name('researcher.accounts.store');
+    Route::delete('/researcher/accounts/{id}', [AccountController::class, 'destroy'])->name('researcher.accounts.destroy');
 });
 
 // ---- TEAM ----
