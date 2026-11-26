@@ -1,21 +1,22 @@
 import { Link } from '@inertiajs/react';
-import { FileText, DollarSign, CheckCircle, Clock, AlertTriangle, XCircle } from 'lucide-react';
+import { DollarSign, CheckCircle, Clock, AlertTriangle, XCircle } from 'lucide-react';
 
+// Soft semantic tones; the icon chip stays neutral and the label carries the colour.
 const STATUS_CONFIG = {
-    pending:     { icon: <Clock size={14} />, color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-900/20', label: 'submitted' },
-    triaged:     { icon: <AlertTriangle size={14} />, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20', label: 'triaged' },
-    accepted:    { icon: <CheckCircle size={14} />, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/20', label: 'accepted' },
-    resolved:    { icon: <CheckCircle size={14} />, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/20', label: 'resolved' },
-    rejected:    { icon: <XCircle size={14} />, color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/20', label: 'rejected' },
-    bounty:      { icon: <DollarSign size={14} />, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20', label: 'bounty awarded' },
+    pending:     { icon: <Clock size={14} />, color: 'text-amber-700 dark:text-amber-300', label: 'submitted' },
+    triaged:     { icon: <AlertTriangle size={14} />, color: 'text-blue-700 dark:text-blue-300', label: 'triaged' },
+    accepted:    { icon: <CheckCircle size={14} />, color: 'text-emerald-700 dark:text-emerald-300', label: 'accepted' },
+    resolved:    { icon: <CheckCircle size={14} />, color: 'text-emerald-700 dark:text-emerald-300', label: 'resolved' },
+    rejected:    { icon: <XCircle size={14} />, color: 'text-red-700 dark:text-red-300', label: 'rejected' },
+    bounty:      { icon: <DollarSign size={14} />, color: 'text-emerald-700 dark:text-emerald-300', label: 'bounty awarded' },
 };
 
 const SEVERITY_DOT = {
     critical:      'bg-red-500',
     high:          'bg-orange-500',
-    medium:        'bg-yellow-500',
+    medium:        'bg-amber-500',
     low:           'bg-blue-500',
-    informational: 'bg-gray-400',
+    informational: 'bg-slate-400',
 };
 
 function timeAgo(dateStr) {
@@ -33,25 +34,27 @@ function timeAgo(dateStr) {
 export default function ActivityFeed({ activities = [], title = 'Activity Feed', viewAllHref }) {
     if (!activities || activities.length === 0) {
         return (
-            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                <h2 className="font-semibold text-gray-900 dark:text-white mb-4">{title}</h2>
-                <p className="text-gray-400 text-sm text-center py-6">No recent activity.</p>
+            <div className="bs-card overflow-hidden">
+                <div className="bs-card-header">
+                    <h2 className="bs-card-title">{title}</h2>
+                </div>
+                <p className="px-6 py-8 text-center text-sm text-ink-muted">No recent activity.</p>
             </div>
         );
     }
 
     return (
-        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="font-semibold text-gray-900 dark:text-white">{title}</h2>
+        <div className="bs-card overflow-hidden">
+            <div className="bs-card-header">
+                <h2 className="bs-card-title">{title}</h2>
                 {viewAllHref && (
-                    <Link href={viewAllHref} className="text-xs text-blue-600 hover:underline">View all</Link>
+                    <Link href={viewAllHref} className="text-sm font-medium text-ink hover:underline">View all</Link>
                 )}
             </div>
 
-            <div className="relative">
+            <div className="relative px-6 py-5">
                 {/* Vertical line */}
-                <div className="absolute left-4 top-2 bottom-2 w-px bg-gray-100 dark:bg-gray-800" />
+                <div className="absolute bottom-7 left-[2.5rem] top-7 w-px bg-line" />
 
                 <div className="space-y-4">
                     {activities.map((item, i) => {
@@ -60,37 +63,37 @@ export default function ActivityFeed({ activities = [], title = 'Activity Feed',
                         const sev    = item.severity ?? null;
 
                         return (
-                            <div key={i} className="flex items-start gap-4 pl-1">
+                            <div key={i} className="flex items-start gap-4">
                                 {/* Icon */}
-                                <div className={`relative z-10 flex items-center justify-center w-8 h-8 rounded-full border-2 border-white dark:border-gray-900 flex-shrink-0 ${config.bg}`}>
-                                    <span className={config.color}>{config.icon}</span>
+                                <div className="relative z-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-muted ring-4 ring-surface">
+                                    {config.icon}
                                 </div>
 
                                 {/* Content */}
-                                <div className="flex-1 min-w-0 pt-1">
+                                <div className="min-w-0 flex-1 pt-1">
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="min-w-0">
-                                            <p className="text-sm text-gray-900 dark:text-white line-clamp-1">
+                                            <p className="line-clamp-1 text-sm font-medium text-ink">
                                                 {item.href ? (
-                                                    <Link href={item.href} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                                    <Link href={item.href} className="hover:underline">
                                                         {item.title}
                                                     </Link>
                                                 ) : item.title}
                                             </p>
-                                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                                            <p className="mt-0.5 text-xs text-ink-muted">
                                                 {item.subtitle && <span>{item.subtitle} · </span>}
                                                 <span className={`font-medium ${config.color}`}>{config.label}</span>
                                             </p>
                                         </div>
-                                        <div className="flex items-center gap-2 flex-shrink-0">
+                                        <div className="flex flex-shrink-0 items-center gap-2">
                                             {sev && (
-                                                <span className={`w-2 h-2 rounded-full ${SEVERITY_DOT[sev] || 'bg-gray-400'}`} title={sev} />
+                                                <span className={`h-2 w-2 rounded-full ${SEVERITY_DOT[sev] || 'bg-slate-400'}`} title={sev} />
                                             )}
-                                            <span className="text-xs text-gray-400 whitespace-nowrap">{timeAgo(item.date)}</span>
+                                            <span className="whitespace-nowrap text-xs text-ink-muted">{timeAgo(item.date)}</span>
                                         </div>
                                     </div>
                                     {item.amount && (
-                                        <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                                        <p className="mt-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                                             +₦{Number(item.amount).toLocaleString()}
                                         </p>
                                     )}

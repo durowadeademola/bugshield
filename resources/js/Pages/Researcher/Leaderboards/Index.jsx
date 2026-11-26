@@ -1,9 +1,20 @@
 import { Head } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
-import { Trophy, Medal, Star, User } from 'lucide-react';
 
-const RANK_COLORS = ['text-yellow-500', 'text-gray-400', 'text-orange-500'];
-const RANK_BG = ['bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-700', 'bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-600', 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-700'];
+// Medal tint for the top three rank numbers; everything else stays neutral.
+const RANK_COLORS = ['text-amber-600 dark:text-amber-400', 'text-slate-500 dark:text-slate-400', 'text-orange-700 dark:text-orange-400'];
+
+function initials(r) {
+    return `${(r.first_name || '').charAt(0)}${(r.last_name || '').charAt(0)}`.toUpperCase() || '?';
+}
+
+function Avatar({ r, className = '' }) {
+    return r.image_path ? (
+        <img src={`/storage/${r.image_path}`} className={`bs-avatar object-cover ${className}`} alt="" />
+    ) : (
+        <span className={`bs-avatar ${className}`}>{initials(r)}</span>
+    );
+}
 
 export default function Leaderboards({ researchers, currentResearcherId }) {
     const top3 = researchers.slice(0, 3);
@@ -12,99 +23,86 @@ export default function Leaderboards({ researchers, currentResearcherId }) {
     return (
         <>
             <Head title="Leaderboards" />
-            <DashboardLayout>
-                <div className="mb-8 text-center">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-yellow-100 dark:bg-yellow-900 mb-3">
-                        <Trophy size={32} className="text-yellow-600 dark:text-yellow-300" />
-                    </div>
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Researcher Leaderboard</h1>
-                    <p className="text-gray-500 dark:text-gray-400 mt-1">Top security researchers on Bluestrike</p>
-                </div>
-
+            <DashboardLayout
+                title="Researcher Leaderboard"
+                subtitle="Top security researchers on Bluestrike"
+            >
                 {/* Top 3 Podium */}
                 {top3.length > 0 && (
-                    <div className="flex items-end justify-center gap-4 mb-8">
-                        {[top3[1], top3[0], top3[2]].filter(Boolean).map((r, i) => {
-                            const actualRank = i === 0 ? 2 : i === 1 ? 1 : 3;
-                            const heights = ['h-28', 'h-36', 'h-24'];
-                            const isMe = r.id === currentResearcherId;
-                            return (
-                                <div key={r.id} className={`flex flex-col items-center ${isMe ? 'ring-2 ring-blue-500 rounded-xl' : ''}`}>
-                                    <div className="w-16 h-16 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mb-2 border-4 border-white dark:border-gray-800 shadow-lg">
-                                        {r.image_path ? (
-                                            <img src={`/storage/${r.image_path}`} className="w-full h-full rounded-full object-cover" alt="" />
-                                        ) : (
-                                            <User size={24} className="text-blue-600 dark:text-blue-300" />
-                                        )}
+                    <div className="bs-card mb-6 px-6 pt-8">
+                        <div className="flex items-end justify-center gap-4 sm:gap-8">
+                            {[top3[1], top3[0], top3[2]].filter(Boolean).map((r, i) => {
+                                const actualRank = r === top3[0] ? 1 : r === top3[1] ? 2 : 3;
+                                const heights = { 1: 'h-28', 2: 'h-20', 3: 'h-16' };
+                                const isMe = r.id === currentResearcherId;
+                                return (
+                                    <div key={r.id} className="flex w-28 flex-col items-center text-center sm:w-36">
+                                        <Avatar r={r} className={`mb-2 !h-14 !w-14 text-base ${isMe ? 'ring-2 ring-navy ring-offset-2 ring-offset-surface dark:ring-slate-200' : ''}`} />
+                                        <p className="line-clamp-1 font-medium text-ink">{r.first_name} {r.last_name}</p>
+                                        <p className="text-sm text-ink-muted">{r.country}</p>
+                                        <p className="mt-0.5 text-sm font-semibold tabular-nums text-ink">{r.reputation_points} pts</p>
+                                        <div className={`${heights[actualRank]} mt-3 flex w-full items-end justify-center rounded-t-lg pb-3 ${actualRank === 1 ? 'bg-navy text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-surface-muted text-ink-soft'}`}>
+                                            <span className="text-xl font-semibold tracking-display">#{actualRank}</span>
+                                        </div>
                                     </div>
-                                    <p className="text-sm font-semibold text-gray-900 dark:text-white">{r.first_name} {r.last_name}</p>
-                                    <p className="text-xs text-gray-400">{r.country}</p>
-                                    <p className="text-sm font-bold text-blue-600 dark:text-blue-400">{r.reputation_points} pts</p>
-                                    <div className={`${heights[i]} w-24 rounded-t-xl flex items-end justify-center pb-3 mt-2 ${actualRank === 1 ? 'bg-yellow-400' : actualRank === 2 ? 'bg-gray-300 dark:bg-gray-600' : 'bg-orange-400'}`}>
-                                        <span className="text-2xl font-black text-white">#{actualRank}</span>
-                                    </div>
-                                </div>
-                            );
-                        })}
+                                );
+                            })}
+                        </div>
                     </div>
                 )}
 
                 {/* Full Leaderboard Table */}
-                <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
-                        <h2 className="font-semibold text-gray-900 dark:text-white">All Rankings</h2>
-                        <span className="text-sm text-gray-400">{researchers.length} researchers</span>
+                <div className="bs-card overflow-hidden">
+                    <div className="bs-card-header">
+                        <h2 className="bs-card-title">All Rankings</h2>
+                        <span className="text-sm text-ink-muted">{researchers.length} researchers</span>
                     </div>
-                    <table className="w-full text-sm">
-                        <thead className="bg-gray-50 dark:bg-gray-800">
-                            <tr>
-                                <th className="text-left px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Rank</th>
-                                <th className="text-left px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Researcher</th>
-                                <th className="text-left px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Country</th>
-                                <th className="text-right px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Reports</th>
-                                <th className="text-right px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Resolved</th>
-                                <th className="text-right px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Earnings</th>
-                                <th className="text-right px-5 py-3 font-medium text-gray-600 dark:text-gray-300">Points</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-                            {researchers.map((r, i) => {
-                                const isMe = r.id === currentResearcherId;
-                                const rank = i + 1;
-                                return (
-                                    <tr key={r.id} className={`${isMe ? 'bg-blue-50 dark:bg-blue-900/20' : 'hover:bg-gray-50 dark:hover:bg-gray-800'} transition-colors`}>
-                                        <td className="px-5 py-3">
-                                            <span className={`font-bold text-lg ${rank <= 3 ? RANK_COLORS[rank - 1] : 'text-gray-400'}`}>
-                                                #{rank}
-                                            </span>
-                                        </td>
-                                        <td className="px-5 py-3">
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                                    {r.image_path ? (
-                                                        <img src={`/storage/${r.image_path}`} className="w-full h-full rounded-full object-cover" alt="" />
-                                                    ) : (
-                                                        <User size={14} className="text-blue-600" />
-                                                    )}
+                    <div className="overflow-x-auto">
+                        <table className="bs-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Researcher</th>
+                                    <th>Country</th>
+                                    <th className="!text-right">Reports</th>
+                                    <th className="!text-right">Resolved</th>
+                                    <th className="!text-right">Earnings</th>
+                                    <th className="!text-right">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {researchers.map((r, i) => {
+                                    const isMe = r.id === currentResearcherId;
+                                    const rank = i + 1;
+                                    return (
+                                        <tr key={r.id} className={isMe ? 'bg-surface-muted' : ''}>
+                                            <td>
+                                                <span className={`font-semibold tabular-nums ${rank <= 3 ? RANK_COLORS[rank - 1] : 'text-ink-muted'}`}>
+                                                    #{rank}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div className="flex items-center gap-3">
+                                                    <Avatar r={r} />
+                                                    <div className="min-w-0">
+                                                        <p className="truncate font-medium text-ink">
+                                                            {r.first_name} {r.last_name}
+                                                            {isMe && <span className="bs-badge ml-2 bg-navy text-white dark:bg-slate-100 dark:text-slate-900">You</span>}
+                                                        </p>
+                                                    </div>
                                                 </div>
-                                                <div>
-                                                    <p className="font-medium text-gray-900 dark:text-white">
-                                                        {r.first_name} {r.last_name}
-                                                        {isMe && <span className="ml-2 text-xs bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 px-1.5 py-0.5 rounded">You</span>}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td className="px-5 py-3 text-gray-500 dark:text-gray-400">{r.country || '—'}</td>
-                                        <td className="px-5 py-3 text-right text-gray-900 dark:text-white">{r.reports_submitted}</td>
-                                        <td className="px-5 py-3 text-right text-green-600 dark:text-green-400">{r.reports_resolved}</td>
-                                        <td className="px-5 py-3 text-right font-medium text-gray-900 dark:text-white">₦{Number(r.total_earnings || 0).toLocaleString()}</td>
-                                        <td className="px-5 py-3 text-right font-bold text-blue-600 dark:text-blue-400">{r.reputation_points}</td>
-                                    </tr>
-                                );
-                            })}
-                        </tbody>
-                    </table>
+                                            </td>
+                                            <td className="!text-ink-muted">{r.country || '—'}</td>
+                                            <td className="text-right tabular-nums">{r.reports_submitted}</td>
+                                            <td className="text-right tabular-nums">{r.reports_resolved}</td>
+                                            <td className="text-right font-medium tabular-nums">₦{Number(r.total_earnings || 0).toLocaleString()}</td>
+                                            <td className="text-right font-semibold tabular-nums">{r.reputation_points}</td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </DashboardLayout>
         </>

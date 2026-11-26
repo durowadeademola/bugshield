@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import PasswordConfirmModal from '@/Components/PasswordConfirmModal';
 import Dialogue from '@/Components/Dialogue';
+import { Copy } from 'lucide-react';
 
 export default function TotpTwoFactorSetting() {
     const user = usePage().props.auth.user;
@@ -165,12 +166,12 @@ export default function TotpTwoFactorSetting() {
 
             {!user?.totp_two_factor_enabled ? (
                 <div>
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">
+                    <p className="mb-4 text-[0.95rem] text-ink-soft">
                         You have not enabled authenticator-based two-factor authentication.
                     </p>
                     <button
                         onClick={() => setShowEnablePasswordModal(true)}
-                        className="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition"
+                        className="bs-btn-primary"
                         disabled={isLoading}
                     >
                         {isLoading ? 'Please wait...' : 'Enable TOTP 2FA'}
@@ -179,47 +180,47 @@ export default function TotpTwoFactorSetting() {
             ) : (
                 <>
                     <div>
-                        <h4 className="font-semibold text-lg">Authenticator QR Code</h4>
-                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="text-[0.95rem] font-medium text-ink">Authenticator QR code</h4>
+                        <p className="mt-0.5 text-sm text-ink-muted">
                             Always scan Authenticator QR Code in light mode.
                         </p>
                         {qrCode ? (
-                            <div dangerouslySetInnerHTML={{ __html: qrCode }} className="my-4" />
+                            <div dangerouslySetInnerHTML={{ __html: qrCode }} className="mt-4 inline-block rounded-lg bg-white p-3 shadow-card" />
                         ) : (
-                            <p>Loading QR code...</p>
+                            <p className="mt-3 text-sm text-ink-muted">Loading QR code...</p>
                         )}
                     </div>
 
                     <div>
-                        <h4 className="font-semibold text-lg">Recovery Codes</h4>
-                        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="text-[0.95rem] font-medium text-ink">Recovery codes</h4>
+                        <p className="mt-0.5 text-sm text-ink-muted">
                             Save Recovery Codes for next Login.
                         </p>
                         {recoveryCodes.length > 0 ? (
-                            <ul className="mt-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white p-4 rounded space-y-1 text-sm">
+                            <ul className="mt-3 max-w-md divide-y divide-line rounded-lg bg-surface-muted px-4 py-1 text-sm text-ink">
                                 {recoveryCodes.map((code, idx) => (
                                     <li
                                         key={idx}
-                                        className="font-mono flex items-center justify-between"
+                                        className="flex items-center justify-between py-2 font-mono"
                                     >
                                         {code}
                                         <button
                                             onClick={() => copyToClipboard(code)}
-                                            className="ml-2 text-blue-600 hover:text-blue-800"
+                                            className="ml-2 rounded-md p-1 text-ink-muted transition-colors hover:bg-surface hover:text-ink"
                                             aria-label="Copy recovery code"
                                         >
-                                            📋
+                                            <Copy size={15} />
                                         </button>
                                     </li>
                                 ))}
                             </ul>
                         ) : (
-                            <p>Loading recovery codes...</p>
+                            <p className="mt-3 text-sm text-ink-muted">Loading recovery codes...</p>
                         )}
 
                         <button
                             onClick={regenerateCodes}
-                            className="mt-3 text-sm text-blue-600 hover:underline"
+                            className="mt-3 text-sm font-medium text-ink hover:underline"
                         >
                             Regenerate Recovery Codes
                         </button>
@@ -227,7 +228,7 @@ export default function TotpTwoFactorSetting() {
 
                     <button
                         onClick={() => setShowDisablePasswordModal(true)}
-                        className="bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 transition"
+                        className="bs-btn-danger"
                         disabled={isLoading}
                     >
                         {isLoading ? 'Please wait...' : 'Disable TOTP 2FA'}

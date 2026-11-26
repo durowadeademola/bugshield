@@ -1,0 +1,710 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+@config 'tailwind.config.js';
+
+/* Emit Filament's variant utilities (dark:, hover:, lg: …) here, before the
+   overrides below. Left implicit, Tailwind 3 appends them at the very end of
+   the file, where equal-specificity `dark:` utilities would beat these rules. */
+@tailwind variants;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Bluestrike admin theme — a port of Blueflow's Filament theme
+   (blueflow/resources/css/filament/admin/theme.css, written for Filament 5)
+   to Filament 3's markup. Same look: a pale blue-grey canvas, a white
+   sidebar card floating on it, white hairline cards, slate text, navy as the
+   only strong accent, Clash Display page titles, a joined KPI strip, and a
+   split-screen login.
+
+   Filament 3 styles its markup with plain Tailwind utilities (including
+   `dark:` variants at two-class specificity), so the rules below are scoped
+   under `.fi-body` to win over them without !important.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@font-face {
+    font-family: 'Clash Display';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/clash-display/ClashDisplay-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Clash Display';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/clash-display/ClashDisplay-600.woff2') format('woff2');
+}
+
+/* Blueflow runs the panel at a 14px root, which tightens the whole UI. */
+html {
+    font-size: 14px;
+}
+
+body {
+    font-size: 1rem;
+}
+
+/* ── Design tokens ── */
+:root {
+    --bs-canvas: #eceff4;
+    --bs-surface: #ffffff;
+    --bs-surface-muted: #f1f4f8;
+    --bs-border: #e2e6ec;
+    --bs-text: #0f172a;
+    --bs-text-soft: #475569;
+    --bs-text-muted: #64748b;
+    --bs-input-border: #cfd5de;
+    --bs-focus: #1e2a4a;
+    --bs-card-shadow: 0 0 0 1px var(--bs-border), 0 1px 2px rgb(15 23 42 / 0.04);
+    --bs-radius: 0.875rem;
+    --bs-heading-font: 'Clash Display', var(--font-family, 'Inter'), ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+    --bs-canvas: #0d0f13;
+    --bs-surface: #15181e;
+    --bs-surface-muted: #1d2129;
+    --bs-border: #262a31;
+    --bs-text: #f1f5f9;
+    --bs-text-soft: #cbd5e1;
+    --bs-text-muted: #94a3b8;
+    --bs-input-border: #333944;
+    --bs-focus: #cbd5e1;
+    --bs-card-shadow: 0 0 0 1px var(--bs-border);
+}
+
+/* ── Page canvas ── */
+.fi-body,
+.fi-body .fi-layout {
+    background-color: var(--bs-canvas);
+}
+
+/* ── Wordmark (brandLogo() in AdminPanelProvider) ── */
+.bs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--bs-heading-font);
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--bs-text);
+}
+
+.bs-brand img {
+    height: 1.9rem;
+    width: auto;
+}
+
+/* ── Topbar: no white bar — controls sit straight on the canvas. ── */
+.fi-body .fi-topbar {
+    position: relative;
+}
+
+.fi-body .fi-topbar > nav {
+    background-color: transparent;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ── Sidebar: a white card floating on the canvas (desktop), flat drawer on
+     mobile. Group headings are quiet, and the first item (Dashboard) gets a
+     hairline under it to set it apart. ── */
+.fi-body .fi-sidebar {
+    background-color: var(--bs-surface);
+}
+
+.fi-body .fi-sidebar-header {
+    background-color: transparent;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    padding-inline: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .fi-body .fi-sidebar {
+        top: 0.75rem;
+        height: calc(100dvh - 1.5rem);
+        margin: 0.75rem 0 0.75rem 0.75rem;
+        border-radius: var(--bs-radius);
+        background-color: var(--bs-surface);
+        box-shadow: var(--bs-card-shadow);
+    }
+}
+
+.fi-body .fi-sidebar-nav {
+    padding: 0.75rem;
+    gap: 1rem;
+}
+
+.fi-body .fi-sidebar-nav-groups {
+    gap: 0.75rem;
+}
+
+.fi-body .fi-sidebar-group-items {
+    gap: 0.125rem;
+}
+
+.fi-body .fi-sidebar-nav-groups > .fi-sidebar-group:first-child .fi-sidebar-item:first-child {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--bs-border);
+}
+
+.fi-body .fi-sidebar-group-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--bs-text-muted);
+}
+
+.fi-body .fi-sidebar-item-button {
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+}
+
+.fi-body .fi-sidebar-item-label {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+.fi-body .fi-sidebar-item-icon {
+    color: var(--bs-text-muted);
+}
+
+.fi-body .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-button:hover,
+.fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-button {
+    background-color: var(--bs-surface-muted);
+}
+
+.fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-button .fi-sidebar-item-label {
+    font-weight: 600;
+    color: var(--bs-text);
+}
+
+.fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-button .fi-sidebar-item-icon {
+    color: var(--bs-text);
+}
+
+/* ── Page header: large display-font title, muted summary line. ── */
+.fi-body .fi-header-heading,
+.fi-body .fi-simple-header-heading {
+    font-family: var(--bs-heading-font);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--bs-text);
+}
+
+.fi-body .fi-header-heading {
+    font-size: 2.4rem;
+    line-height: 1.15;
+}
+
+.fi-body .fi-header-subheading {
+    margin-top: 0.5rem;
+    font-size: 1.07rem;
+    color: var(--bs-text-muted);
+}
+
+/* ── Tabs: plain text with a dark underline on the active one. ── */
+.fi-body .fi-tabs {
+    margin-inline: 0;
+    gap: 0.5rem;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid var(--bs-border);
+}
+
+.fi-body .fi-tabs-item,
+.fi-body .fi-tabs-item.fi-active,
+.fi-body .fi-tabs-item:hover,
+.fi-body .fi-tabs-item:focus-visible {
+    background: transparent;
+}
+
+.fi-body .fi-tabs-item {
+    margin-bottom: -1px;
+    padding: 0.8rem 1rem;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+.fi-body .fi-tabs-item .fi-tabs-item-label {
+    font-size: 1.07rem;
+    font-weight: 500;
+    color: var(--bs-text-soft);
+}
+
+.fi-body .fi-tabs-item:hover .fi-tabs-item-label {
+    color: var(--bs-text);
+}
+
+.fi-body .fi-tabs-item.fi-active {
+    border-bottom-color: var(--bs-text);
+}
+
+.fi-body .fi-tabs-item.fi-active .fi-tabs-item-label,
+.fi-body .fi-tabs-item.fi-active .fi-tabs-item-icon {
+    color: var(--bs-text);
+}
+
+/* ── Cards: sections (incl. chart widgets) and tables share one surface. ── */
+.fi-body .fi-section:not(.fi-section-not-contained):not(.fi-aside),
+.fi-body .fi-ta-ctn {
+    background-color: var(--bs-surface);
+    border-radius: var(--bs-radius);
+    box-shadow: var(--bs-card-shadow);
+}
+
+.fi-body .fi-section-header {
+    border-color: var(--bs-border);
+}
+
+.fi-body .fi-section-header-heading,
+.fi-body .fi-ta-header-heading {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--bs-text);
+}
+
+.fi-body .fi-modal-window {
+    border-radius: var(--bs-radius);
+    background-color: var(--bs-surface);
+    box-shadow: 0 0 0 1px var(--bs-border), 0 24px 64px -12px rgb(15 23 42 / 0.3);
+}
+
+.fi-body .fi-dropdown-panel {
+    border-radius: 0.625rem;
+    background-color: var(--bs-surface);
+    box-shadow: 0 0 0 1px var(--bs-border), 0 12px 32px -8px rgb(15 23 42 / 0.18);
+}
+
+/* ── Stats: one joined strip instead of separate cards. The grid is the
+     card; each stat draws a hairline on its left and top edge and the strip
+     clips the outer ones, so dividers come out right at any column count. ── */
+.fi-body .fi-wi-stats-overview-stats-ctn {
+    gap: 0;
+    overflow: hidden;
+    background-color: var(--bs-surface);
+    border-radius: var(--bs-radius);
+    box-shadow: var(--bs-card-shadow);
+}
+
+.fi-body .fi-wi-stats-overview-stat {
+    padding: 1.5rem 1.6rem;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: -1px 0 0 var(--bs-border), 0 -1px 0 var(--bs-border);
+}
+
+.fi-body .fi-wi-stats-overview-stat-icon,
+.fi-body .fi-wi-stats-overview-stat-description-icon {
+    display: none;
+}
+
+.fi-body .fi-wi-stats-overview-stat-label {
+    font-size: 1.07rem;
+    font-weight: 400;
+    color: var(--bs-text-soft);
+}
+
+.fi-body .fi-wi-stats-overview-stat-value {
+    font-size: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--bs-text);
+}
+
+/* The note under the number stays grey; a warning/danger stat colours the
+   number itself instead, so attention reads at a glance. */
+.fi-body .fi-wi-stats-overview-stat-description {
+    color: var(--bs-text-muted);
+}
+
+
+.fi-body .fi-wi-stats-overview-stat:has(.fi-wi-stats-overview-stat-description.fi-color-warning) .fi-wi-stats-overview-stat-value {
+    color: #b45309;
+}
+
+.fi-body .fi-wi-stats-overview-stat:has(.fi-wi-stats-overview-stat-description.fi-color-danger) .fi-wi-stats-overview-stat-value {
+    color: #b91c1c;
+}
+
+/* ── Tables: no header tint or caps, hairline row dividers, and row actions
+     as plain text links (icons hidden; destructive ones muted grey). ── */
+.fi-body .fi-ta-ctn .fi-ta-header,
+.fi-body .fi-ta-ctn .fi-ta-header-toolbar {
+    border-bottom: 0;
+}
+
+.fi-body .fi-ta-header-cell {
+    background-color: transparent;
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--bs-text-soft);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--bs-border);
+}
+
+.fi-body .fi-ta-table thead tr {
+    background-color: transparent;
+}
+
+.fi-body .fi-ta-table > tbody,
+.fi-body .fi-ta-table > tbody > tr,
+.fi-body .fi-ta-content,
+.fi-body .fi-ta-ctn > div {
+    border-color: var(--bs-border);
+}
+
+.fi-body .fi-ta-row .fi-ta-actions .fi-link {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--bs-text);
+}
+
+.fi-body .fi-ta-row .fi-ta-actions .fi-link.fi-color-danger {
+    color: var(--bs-text-muted);
+}
+
+.fi-body .fi-ta-row .fi-ta-actions .fi-link .fi-link-icon,
+.fi-body .fi-ta-row .fi-ta-actions .fi-link svg {
+    display: none;
+}
+
+.fi-body .fi-ta-row .fi-ta-actions .fi-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Badges: soft pills with no outline. ── */
+.fi-body .fi-badge {
+    border-radius: 9999px;
+    font-weight: 500;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ── Buttons and inputs ── */
+.fi-body .fi-btn {
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.fi-body .fi-input-wrp {
+    border-radius: 0.5rem;
+    background-color: var(--bs-surface);
+    box-shadow: 0 0 0 1px var(--bs-input-border);
+}
+
+.fi-body .fi-input-wrp:not(.fi-disabled):focus-within {
+    box-shadow: 0 0 0 2px var(--bs-focus);
+}
+
+.fi-body .fi-input-wrp.fi-invalid,
+.fi-body .fi-input-wrp.fi-invalid:not(.fi-disabled):focus-within {
+    box-shadow: 0 0 0 1px #dc2626;
+}
+
+.fi-body .fi-input-wrp.fi-disabled {
+    background-color: var(--bs-surface-muted);
+}
+
+.fi-body input.fi-input,
+.fi-body select.fi-select-input,
+.fi-body .fi-fo-textarea textarea {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    font-size: 1.07rem;
+    line-height: 1.5rem;
+}
+
+.fi-body .fi-fo-field-wrp-label span {
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+/* ── Dark mode: colours set directly above. ── */
+.dark .fi-body .fi-sidebar-item-label,
+.dark .fi-body .fi-fo-field-wrp-label span {
+    color: #cbd5e1;
+}
+
+.dark .fi-body .fi-sidebar-item.fi-active > .fi-sidebar-item-button .fi-sidebar-item-label {
+    color: var(--bs-text);
+}
+
+/* Navy primary buttons would sink into the dark canvas, so they invert to
+   light-on-dark instead. */
+.dark .fi-body .fi-btn.fi-color-primary:not(.fi-btn-outlined) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.dark .fi-body .fi-btn.fi-color-primary:not(.fi-btn-outlined):hover {
+    background-color: #ffffff;
+}
+
+.dark .fi-body .fi-btn.fi-color-primary:not(.fi-btn-outlined) .fi-btn-icon,
+.dark .fi-body .fi-btn.fi-color-primary:not(.fi-btn-outlined) .fi-btn-label {
+    color: #0f172a;
+}
+
+.dark .fi-body .fi-wi-stats-overview-stat:has(.fi-wi-stats-overview-stat-description.fi-color-warning) .fi-wi-stats-overview-stat-value {
+    color: #fbbf24;
+}
+
+.dark .fi-body .fi-wi-stats-overview-stat:has(.fi-wi-stats-overview-stat-description.fi-color-danger) .fi-wi-stats-overview-stat-value {
+    color: #f87171;
+}
+
+.dark .fi-body .fi-modal-window {
+    box-shadow: 0 0 0 1px var(--bs-border), 0 24px 64px -12px rgb(0 0 0 / 0.7);
+}
+
+/* ── Login/auth pages: split screen with a fixed palette (the same in light
+     and dark mode). Left: the form straight on the page, no card, logo pinned
+     top-left. Right (lg and up): an indigo panel (auth-aside.blade.php). ── */
+.fi-body .fi-simple-layout {
+    --bs-auth-bg: #ffffff;
+    --bs-auth-text: #0f172a;
+    --bs-auth-panel: #2c3a8f;
+    --bs-auth-field: #f1f4f8;
+    --bs-auth-label: #475569;
+    --bs-auth-muted: #64748b;
+    --bs-auth-link: #1d4ed8;
+    --bs-auth-error: #dc2626;
+    --bs-auth-button: var(--bs-auth-panel);
+    --bs-auth-button-hover: #3646a8;
+
+    background-color: var(--bs-auth-bg);
+    color: var(--bs-auth-text);
+}
+
+.fi-body:has(.fi-simple-layout) {
+    background-color: #ffffff;
+}
+
+.fi-body .fi-simple-main-ctn {
+    position: relative;
+}
+
+.fi-body .fi-simple-main {
+    margin-block: 6rem 3rem;
+    padding: 0 1.5rem;
+    max-width: 30rem;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+}
+
+.fi-body .fi-simple-header .fi-logo {
+    position: absolute;
+    top: 2.25rem;
+    left: 2.5rem;
+    margin: 0;
+}
+
+.fi-body .fi-simple-layout .bs-brand {
+    font-size: 1.75rem;
+    color: var(--bs-auth-text);
+}
+
+.fi-body .fi-simple-header {
+    align-items: flex-start;
+}
+
+.fi-body .fi-simple-header-heading,
+.fi-body .fi-simple-header-subheading {
+    text-align: start;
+}
+
+.fi-body .fi-simple-header-heading {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    color: var(--bs-auth-text);
+}
+
+.fi-body .fi-simple-header-subheading {
+    margin-top: 0.6rem;
+    font-size: 1.15rem;
+    color: var(--bs-auth-muted);
+}
+
+.fi-body .fi-simple-layout .fi-fo-field-wrp-label span {
+    font-weight: 400;
+    color: var(--bs-auth-label);
+}
+
+.fi-body .fi-simple-layout .fi-input-wrp {
+    border-radius: 0.6rem;
+    background-color: var(--bs-auth-field);
+    box-shadow: none;
+}
+
+.fi-body .fi-simple-layout .fi-input-wrp:not(.fi-disabled):focus-within {
+    box-shadow: 0 0 0 2px var(--bs-auth-link);
+}
+
+.fi-body .fi-simple-layout .fi-input-wrp.fi-invalid,
+.fi-body .fi-simple-layout .fi-input-wrp.fi-invalid:not(.fi-disabled):focus-within {
+    box-shadow: 0 0 0 1px var(--bs-auth-error);
+}
+
+.fi-body .fi-simple-layout input.fi-input {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    font-size: 1.15rem;
+    color: var(--bs-auth-text);
+}
+
+.fi-body .fi-simple-layout input.fi-input::placeholder {
+    color: var(--bs-auth-muted);
+}
+
+.fi-body .fi-simple-layout input.fi-input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100px var(--bs-auth-field) inset;
+    -webkit-text-fill-color: var(--bs-auth-text);
+    caret-color: var(--bs-auth-text);
+}
+
+.fi-body .fi-simple-layout .fi-input-wrp .fi-icon-btn,
+.fi-body .fi-simple-layout .fi-input-wrp svg {
+    color: var(--bs-auth-label);
+}
+
+.fi-body .fi-simple-layout .fi-checkbox-input {
+    background-color: var(--bs-auth-field);
+}
+
+.fi-body .fi-simple-layout .fi-link {
+    color: var(--bs-auth-link);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+
+.fi-body .fi-simple-layout .fi-fo-field-wrp-error-message {
+    color: var(--bs-auth-error);
+}
+
+/* Full-width indigo submit button (white text in both palettes). */
+.fi-body .fi-simple-layout .fi-btn.fi-color-primary:not(.fi-btn-outlined) {
+    background-color: var(--bs-auth-button);
+    color: #ffffff;
+}
+
+.fi-body .fi-simple-layout .fi-btn.fi-color-primary:not(.fi-btn-outlined):hover {
+    background-color: var(--bs-auth-button-hover);
+}
+
+.fi-body .fi-simple-layout .fi-btn.fi-color-primary:not(.fi-btn-outlined) .fi-btn-label,
+.fi-body .fi-simple-layout .fi-btn.fi-color-primary:not(.fi-btn-outlined) .fi-btn-icon {
+    color: #ffffff;
+}
+
+.fi-body .fi-simple-main button[type='submit'].fi-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-radius: 0.6rem;
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
+    font-size: 1.15rem;
+}
+
+/* "Back to Bluestrike" under the login form (auth-back-link.blade.php). */
+.bs-auth-back {
+    margin: 0;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--bs-auth-muted);
+}
+
+.bs-auth-back a {
+    font-weight: 600;
+    color: var(--bs-auth-link);
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+}
+
+/* ── Right panel ── */
+.bs-auth-aside {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .fi-body .fi-simple-layout {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .fi-body .fi-simple-main-ctn {
+        flex: 0 0 45%;
+        width: auto;
+    }
+
+    .bs-auth-aside {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex: 1 1 55%;
+        min-height: 100dvh;
+        overflow: hidden;
+        background:
+            radial-gradient(640px 460px at 85% 8%, rgb(255 255 255 / 0.1), transparent 70%),
+            radial-gradient(560px 420px at 8% 96%, rgb(96 165 250 / 0.2), transparent 70%),
+            #2c3a8f;
+    }
+}
+
+.bs-auth-aside-shot {
+    position: absolute;
+    top: 2.5rem;
+    left: 18%;
+    width: 1250px;
+    height: calc(100% - 2.5rem);
+    max-width: none;
+    object-fit: cover;
+    object-position: left top;
+    border: 0.6rem solid #ffffff;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 2.5rem;
+}
+
+.bs-auth-aside-copy {
+    max-width: 44rem;
+    padding: 4rem 5rem;
+}
+
+.bs-auth-aside-title {
+    margin: 0;
+    font-family: var(--bs-heading-font);
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.bs-auth-aside-text {
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.75);
+}
+
+/* Mobile drawer */
+@media (max-width: 1023px) {
+    .fi-body .fi-sidebar {
+        width: 16rem;
+    }
+
+    .fi-body .fi-sidebar-close-overlay {
+        backdrop-filter: blur(2px);
+    }
+}

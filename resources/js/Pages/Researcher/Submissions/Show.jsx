@@ -2,9 +2,20 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import SeverityBadge from '@/Components/SeverityBadge';
 import StatusBadge from '@/Components/StatusBadge';
-import { ArrowLeft, User, Send, DollarSign, Clock } from 'lucide-react';
+import { ArrowLeft, Send, DollarSign, Clock } from 'lucide-react';
 
-const inputCls = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+function initials(name) {
+    return (name || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+}
+
+function Section({ title, children }) {
+    return (
+        <div className="bs-card overflow-hidden">
+            <div className="bs-card-header"><h3 className="bs-card-title">{title}</h3></div>
+            <div className="px-6 py-5">{children}</div>
+        </div>
+    );
+}
 
 export default function ShowSubmission({ report }) {
     const { data, setData, post, processing, reset } = useForm({ message: '' });
@@ -25,99 +36,98 @@ export default function ShowSubmission({ report }) {
     return (
         <>
             <Head title={report.title} />
-            <DashboardLayout>
-                <div className="mb-4">
-                    <Link href="/researcher/submissions" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400">
-                        <ArrowLeft size={14} /> Back to Submissions
+            <DashboardLayout
+                title={report.title}
+                subtitle={
+                    <span className="inline-flex items-center gap-1.5">
+                        <Clock size={14} /> Submitted {new Date(report.created_at).toLocaleString()}
+                    </span>
+                }
+                actions={
+                    <Link href="/researcher/submissions" className="bs-btn-secondary">
+                        <ArrowLeft size={16} /> Back to Submissions
                     </Link>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2 space-y-5">
+                }
+            >
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    <div className="space-y-6 lg:col-span-2">
                         {/* Header */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
-                            <div className="flex items-start justify-between mb-4">
-                                <h1 className="text-xl font-bold text-gray-900 dark:text-white flex-1 pr-4">{report.title}</h1>
-                                <div className="flex gap-2 flex-shrink-0">
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header">
+                                <h2 className="bs-card-title">Overview</h2>
+                                <div className="flex flex-shrink-0 gap-2">
                                     <SeverityBadge severity={report.severity} />
                                     <StatusBadge status={report.status} />
                                 </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-3 text-sm">
+                            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-6 py-5 text-sm">
                                 <div>
-                                    <span className="text-gray-400">Program</span>
-                                    <p className="font-medium text-gray-900 dark:text-white">{program?.title}</p>
+                                    <dt className="text-ink-muted">Program</dt>
+                                    <dd className="mt-0.5 font-medium text-ink">{program?.title}</dd>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400">Asset</span>
-                                    <p className="font-medium text-gray-900 dark:text-white">{report.asset}</p>
+                                    <dt className="text-ink-muted">Asset</dt>
+                                    <dd className="mt-0.5 break-all font-medium text-ink">{report.asset}</dd>
                                 </div>
                                 <div>
-                                    <span className="text-gray-400">Weakness</span>
-                                    <p className="font-medium text-gray-900 dark:text-white">{report.weakness}</p>
+                                    <dt className="text-ink-muted">Weakness</dt>
+                                    <dd className="mt-0.5 font-medium text-ink">{report.weakness}</dd>
                                 </div>
                                 {report.cvss_score && (
                                     <div>
-                                        <span className="text-gray-400">CVSS Score</span>
-                                        <p className="font-medium text-gray-900 dark:text-white">{report.cvss_score}</p>
+                                        <dt className="text-ink-muted">CVSS Score</dt>
+                                        <dd className="mt-0.5 font-medium tabular-nums text-ink">{report.cvss_score}</dd>
                                     </div>
                                 )}
-                            </div>
-                            <div className="flex items-center gap-2 mt-3 text-xs text-gray-400">
-                                <Clock size={12} /> Submitted {new Date(report.created_at).toLocaleString()}
-                            </div>
+                            </dl>
                         </div>
 
                         {/* Description */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Description</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap">{report.description}</p>
-                        </div>
+                        <Section title="Description">
+                            <p className="whitespace-pre-wrap text-sm text-ink-soft">{report.description}</p>
+                        </Section>
 
                         {report.steps_to_reproduce && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Steps to Reproduce</h3>
-                                <p className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap">{report.steps_to_reproduce}</p>
-                            </div>
+                            <Section title="Steps to Reproduce">
+                                <p className="whitespace-pre-wrap text-sm text-ink-soft">{report.steps_to_reproduce}</p>
+                            </Section>
                         )}
 
                         {report.proof_of_concept && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Proof of Concept</h3>
-                                <pre className="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg overflow-x-auto">{report.proof_of_concept}</pre>
-                            </div>
+                            <Section title="Proof of Concept">
+                                <pre className="overflow-x-auto rounded-lg bg-surface-muted p-3 text-sm text-ink-soft">{report.proof_of_concept}</pre>
+                            </Section>
                         )}
 
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Impact</h3>
-                            <p className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap">{report.impact}</p>
-                        </div>
+                        <Section title="Impact">
+                            <p className="whitespace-pre-wrap text-sm text-ink-soft">{report.impact}</p>
+                        </Section>
 
                         {/* Comments */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Comments ({report.comments?.length || 0})</h3>
-                            <div className="space-y-4 mb-4 max-h-80 overflow-y-auto">
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header">
+                                <h3 className="bs-card-title">Comments ({report.comments?.length || 0})</h3>
+                            </div>
+                            <div className="max-h-80 divide-y divide-line overflow-y-auto">
                                 {report.comments?.length === 0 && (
-                                    <p className="text-sm text-gray-400 text-center py-4">No comments yet.</p>
+                                    <p className="py-6 text-center text-sm text-ink-muted">No comments yet.</p>
                                 )}
                                 {report.comments?.map(c => (
-                                    <div key={c.id} className="flex gap-3">
-                                        <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center flex-shrink-0">
-                                            <User size={14} className="text-blue-600" />
-                                        </div>
-                                        <div>
-                                            <div className="flex items-center gap-2 mb-1">
-                                                <span className="text-sm font-medium text-gray-900 dark:text-white">{c.user?.name}</span>
-                                                <span className="text-xs text-gray-400">{new Date(c.created_at).toLocaleString()}</span>
+                                    <div key={c.id} className="flex gap-3 px-6 py-3.5">
+                                        <span className="bs-avatar h-8 w-8 text-[0.7rem]">{initials(c.user?.name)}</span>
+                                        <div className="min-w-0">
+                                            <div className="mb-1 flex flex-wrap items-center gap-2">
+                                                <span className="text-sm font-medium text-ink">{c.user?.name}</span>
+                                                <span className="text-xs text-ink-muted">{new Date(c.created_at).toLocaleString()}</span>
                                             </div>
-                                            <p className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap">{c.message}</p>
+                                            <p className="whitespace-pre-wrap text-sm text-ink-soft">{c.message}</p>
                                         </div>
                                     </div>
                                 ))}
                             </div>
-                            <form onSubmit={submit} className="flex gap-2">
-                                <textarea className={`${inputCls} flex-1`} rows={2} value={data.message} onChange={e => setData('message', e.target.value)} placeholder="Add a comment..." />
-                                <button type="submit" disabled={processing || !data.message} className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50">
+                            <form onSubmit={submit} className="flex items-end gap-2 border-t border-line px-6 py-4">
+                                <textarea className="bs-input flex-1" rows={2} value={data.message} onChange={e => setData('message', e.target.value)} placeholder="Add a comment..." />
+                                <button type="submit" disabled={processing || !data.message} className="bs-btn-primary px-3">
                                     <Send size={16} />
                                 </button>
                             </form>
@@ -125,32 +135,32 @@ export default function ShowSubmission({ report }) {
                     </div>
 
                     {/* Sidebar */}
-                    <div className="space-y-5">
+                    <div className="space-y-6">
                         {/* Bounty Status */}
                         {report.bounty ? (
-                            <div className="bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-700 p-5">
-                                <div className="flex items-center gap-2 text-green-700 dark:text-green-300 mb-1">
-                                    <DollarSign size={20} />
-                                    <span className="font-semibold">Bounty Awarded!</span>
+                            <div className="bs-card px-6 py-5">
+                                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+                                    <DollarSign size={16} />
+                                    <span className="text-[0.95rem] font-medium">Bounty Awarded!</span>
                                 </div>
-                                <p className="text-2xl font-bold text-green-700 dark:text-green-300">₦{Number(report.bounty.amount).toLocaleString()}</p>
-                                <StatusBadge status={report.bounty.status} />
+                                <p className="mt-1.5 text-[1.9rem] font-semibold leading-tight tracking-display tabular-nums text-ink">₦{Number(report.bounty.amount).toLocaleString()}</p>
+                                <div className="mt-2"><StatusBadge status={report.bounty.status} /></div>
                             </div>
                         ) : (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <p className="text-sm text-gray-500 dark:text-gray-400">No bounty awarded yet.</p>
+                            <div className="bs-card px-6 py-5">
+                                <p className="text-sm text-ink-muted">No bounty awarded yet.</p>
                             </div>
                         )}
 
                         {/* Program Bounty Ranges */}
                         {bountyRanges.length > 0 && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Program Rewards</h3>
-                                <div className="space-y-2 text-sm">
+                            <div className="bs-card overflow-hidden">
+                                <div className="bs-card-header"><h3 className="bs-card-title">Program Rewards</h3></div>
+                                <div className="divide-y divide-line text-sm">
                                     {bountyRanges.map(r => (
-                                        <div key={r.label} className="flex justify-between">
-                                            <span className="text-gray-500 dark:text-gray-400">{r.label}</span>
-                                            <span className="font-medium text-gray-900 dark:text-white">₦{r.value}</span>
+                                        <div key={r.label} className="flex justify-between px-6 py-3">
+                                            <span className="text-ink-muted">{r.label}</span>
+                                            <span className="font-medium tabular-nums text-ink">₦{r.value}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -158,31 +168,31 @@ export default function ShowSubmission({ report }) {
                         )}
 
                         {/* Timeline */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Timeline</h3>
-                            <div className="space-y-3 text-sm">
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h3 className="bs-card-title">Timeline</h3></div>
+                            <div className="space-y-4 px-6 py-5 text-sm">
                                 <div className="flex items-start gap-3">
-                                    <div className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
+                                    <div className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-ink-muted" />
                                     <div>
-                                        <p className="text-gray-900 dark:text-white">Submitted</p>
-                                        <p className="text-xs text-gray-400">{new Date(report.created_at).toLocaleString()}</p>
+                                        <p className="font-medium text-ink">Submitted</p>
+                                        <p className="text-xs text-ink-muted">{new Date(report.created_at).toLocaleString()}</p>
                                     </div>
                                 </div>
                                 {report.triaged_at && (
                                     <div className="flex items-start gap-3">
-                                        <div className="w-2 h-2 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
+                                        <div className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-blue-500" />
                                         <div>
-                                            <p className="text-gray-900 dark:text-white">Triaged</p>
-                                            <p className="text-xs text-gray-400">{new Date(report.triaged_at).toLocaleString()}</p>
+                                            <p className="font-medium text-ink">Triaged</p>
+                                            <p className="text-xs text-ink-muted">{new Date(report.triaged_at).toLocaleString()}</p>
                                         </div>
                                     </div>
                                 )}
                                 {report.resolved_at && (
                                     <div className="flex items-start gap-3">
-                                        <div className="w-2 h-2 rounded-full bg-green-500 mt-1.5 flex-shrink-0" />
+                                        <div className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-emerald-500" />
                                         <div>
-                                            <p className="text-gray-900 dark:text-white">Resolved</p>
-                                            <p className="text-xs text-gray-400">{new Date(report.resolved_at).toLocaleString()}</p>
+                                            <p className="font-medium text-ink">Resolved</p>
+                                            <p className="text-xs text-ink-muted">{new Date(report.resolved_at).toLocaleString()}</p>
                                         </div>
                                     </div>
                                 )}

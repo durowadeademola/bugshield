@@ -38,7 +38,7 @@ export default function EmailTwoFactorSetting({ user }) {
     };
 
     return (
-        <form onSubmit={submit} className="space-y-6">
+        <form onSubmit={submit} className="space-y-5">
             {/* Dialogue box */}
             <Dialogue
                 isOpen={dialogue.isOpen}
@@ -48,11 +48,11 @@ export default function EmailTwoFactorSetting({ user }) {
                 onClose={() => setDialogue({ ...dialogue, isOpen: false })}
             />
 
-            <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            <div className="flex items-center justify-between gap-4">
+                <span className="text-[0.95rem] text-ink-soft">
                     Enable or Disable Email Two-Factor Authentication
                 </span>
-                <label className="relative inline-flex items-center cursor-pointer">
+                <label className="relative inline-flex flex-shrink-0 cursor-pointer items-center">
                     <input
                         type="checkbox"
                         checked={data.email_two_factor_enabled}
@@ -61,16 +61,12 @@ export default function EmailTwoFactorSetting({ user }) {
                         }
                         className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:bg-green-500 transition-all duration-300 peer-checked:after:translate-x-full after:content-[''] after:absolute after:left-[2px] after:top-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    <div className="peer h-6 w-11 rounded-full bg-slate-300 transition-colors duration-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform after:content-[''] peer-checked:bg-navy peer-checked:after:translate-x-full peer-focus-visible:ring-2 peer-focus-visible:ring-navy peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface dark:bg-slate-600 dark:peer-checked:bg-slate-200 dark:peer-checked:after:bg-slate-900"></div>
                 </label>
             </div>
 
             <button type="submit" disabled={processing}
-                className={`px-4 py-2 rounded transition text-white ${
-                    user.email_two_factor_enabled
-                        ? 'bg-red-600 hover:bg-red-700'
-                        : 'bg-green-600 hover:bg-green-700'
-                }`}
+                className={user.email_two_factor_enabled ? 'bs-btn-danger' : 'bs-btn-primary'}
             >
                 {user.email_two_factor_enabled ? 'Disable' : 'Enable'} Email 2FA
             </button>

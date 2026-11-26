@@ -4,14 +4,14 @@ import { ArrowLeft } from 'lucide-react';
 
 const Field = ({ label, error, children, hint }) => (
     <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{label}</label>
+        <label className="bs-label">{label}</label>
         {children}
-        {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {hint && <p className="mt-1.5 text-xs text-ink-muted">{hint}</p>}
+        {error && <p className="bs-input-error">{error}</p>}
     </div>
 );
 
-const inputCls = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+const inputCls = 'bs-input';
 
 export default function EditProgram({ program }) {
     const { data, setData, put, processing, errors } = useForm({
@@ -41,18 +41,18 @@ export default function EditProgram({ program }) {
     return (
         <>
             <Head title={`Edit - ${program.title}`} />
-            <DashboardLayout>
-                <div className="max-w-3xl mx-auto">
-                    <div className="mb-6">
-                        <Link href={`/org/programs/${program.id}`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 mb-3">
-                            <ArrowLeft size={14} /> Back to Program
-                        </Link>
-                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Edit Program</h1>
-                    </div>
-
+            <DashboardLayout
+                title="Edit Program"
+                actions={
+                    <Link href={`/org/programs/${program.id}`} className="bs-btn-secondary">
+                        <ArrowLeft size={16} /> Back to Program
+                    </Link>
+                }
+            >
+                <div className="max-w-3xl">
                     <form onSubmit={submit} className="space-y-6">
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Basic Information</h2>
+                        <div className="bs-card space-y-5 p-6">
+                            <h2 className="bs-card-title">Basic Information</h2>
 
                             <Field label="Program Title" error={errors.title}>
                                 <input className={inputCls} value={data.title} onChange={e => setData('title', e.target.value)} />
@@ -74,36 +74,36 @@ export default function EditProgram({ program }) {
                                 <Field label="Visibility" error={errors.is_public}>
                                     <div className="flex gap-4">
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" checked={data.is_public} onChange={() => setData('is_public', true)} />
-                                            <span className="text-sm text-gray-700 dark:text-gray-300">Public</span>
+                                            <input type="radio" checked={data.is_public} onChange={() => setData('is_public', true)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                            <span className="text-sm text-ink">Public</span>
                                         </label>
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" checked={!data.is_public} onChange={() => setData('is_public', false)} />
-                                            <span className="text-sm text-gray-700 dark:text-gray-300">Private</span>
+                                            <input type="radio" checked={!data.is_public} onChange={() => setData('is_public', false)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                            <span className="text-sm text-ink">Private</span>
                                         </label>
                                     </div>
                                 </Field>
                                 <Field label="Status" error={errors.is_active}>
                                     <div className="flex gap-4">
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" checked={data.is_active} onChange={() => setData('is_active', true)} />
-                                            <span className="text-sm text-gray-700 dark:text-gray-300">Active</span>
+                                            <input type="radio" checked={data.is_active} onChange={() => setData('is_active', true)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                            <span className="text-sm text-ink">Active</span>
                                         </label>
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" checked={!data.is_active} onChange={() => setData('is_active', false)} />
-                                            <span className="text-sm text-gray-700 dark:text-gray-300">Paused</span>
+                                            <input type="radio" checked={!data.is_active} onChange={() => setData('is_active', false)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                            <span className="text-sm text-ink">Paused</span>
                                         </label>
                                     </div>
                                 </Field>
                             </div>
 
                             <Field label="New Logo (optional)" hint="PNG, JPG up to 2MB">
-                                <input type="file" accept="image/*" onChange={e => setData('logo', e.target.files[0])} className="text-sm text-gray-600 dark:text-gray-300" />
+                                <input type="file" accept="image/*" onChange={e => setData('logo', e.target.files[0])} className="block w-full text-sm text-ink-muted file:mr-3 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-line" />
                             </Field>
                         </div>
 
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Scope & Assets</h2>
+                        <div className="bs-card space-y-5 p-6">
+                            <h2 className="bs-card-title">Scope & Assets</h2>
 
                             <Field label="Assets" error={errors.asset}>
                                 <textarea className={inputCls} rows={2} value={data.asset} onChange={e => setData('asset', e.target.value)} />
@@ -123,8 +123,8 @@ export default function EditProgram({ program }) {
                         </div>
 
                         {data.type === 'bug_bounty' && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                                <h2 className="text-base font-semibold text-gray-900 dark:text-white">Bounty Ranges (NGN)</h2>
+                            <div className="bs-card space-y-5 p-6">
+                                <h2 className="bs-card-title">Bounty Ranges (NGN)</h2>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     {['critical', 'high', 'medium', 'low', 'informational'].map(level => (
                                         <Field key={level} label={level.charAt(0).toUpperCase() + level.slice(1)} error={errors[`${level}_bounty_range`]}>
@@ -136,10 +136,10 @@ export default function EditProgram({ program }) {
                         )}
 
                         <div className="flex items-center justify-end gap-3">
-                            <Link href={`/org/programs/${program.id}`} className="px-4 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300">
+                            <Link href={`/org/programs/${program.id}`} className="bs-btn-secondary">
                                 Cancel
                             </Link>
-                            <button type="submit" disabled={processing} className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-medium">
+                            <button type="submit" disabled={processing} className="bs-btn-primary px-6">
                                 {processing ? 'Saving...' : 'Save Changes'}
                             </button>
                         </div>

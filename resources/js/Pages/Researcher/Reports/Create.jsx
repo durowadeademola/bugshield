@@ -5,16 +5,16 @@ import { ArrowLeft, Shield } from 'lucide-react';
 
 const Field = ({ label, error, children, hint, required }) => (
     <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            {label} {required && <span className="text-red-500">*</span>}
+        <label className="bs-label">
+            {label} {required && <span className="text-red-600 dark:text-red-400">*</span>}
         </label>
         {children}
-        {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {hint && <p className="mt-1.5 text-xs text-ink-muted">{hint}</p>}
+        {error && <p className="bs-input-error">{error}</p>}
     </div>
 );
 
-const inputCls = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+const inputCls = 'bs-input';
 
 const WEAKNESSES = [
     'SQL Injection', 'Cross-Site Scripting (XSS)', 'Cross-Site Request Forgery (CSRF)',
@@ -68,31 +68,30 @@ export default function CreateReport({ program }) {
     return (
         <>
             <Head title={`Submit Report - ${program.title}`} />
-            <DashboardLayout>
-                <div className="max-w-3xl mx-auto">
-                    <div className="mb-6">
-                        <Link href={`/researcher/programs/${program.id}`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 mb-3">
-                            <ArrowLeft size={14} /> Back to Program
-                        </Link>
-                        <div className="flex items-center gap-3">
-                            {program.logo_path ? (
-                                <img src={`/storage/${program.logo_path}`} className="w-10 h-10 rounded-lg object-cover" alt="" />
-                            ) : (
-                                <div className="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <Shield size={18} className="text-blue-600" />
-                                </div>
-                            )}
-                            <div>
-                                <h1 className="text-xl font-bold text-gray-900 dark:text-white">Submit Vulnerability Report</h1>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">{program.title}</p>
-                            </div>
-                        </div>
-                    </div>
-
+            <DashboardLayout
+                title="Submit Vulnerability Report"
+                subtitle={
+                    <span className="inline-flex items-center gap-2">
+                        {program.logo_path ? (
+                            <img src={`/storage/${program.logo_path}`} className="h-5 w-5 rounded object-cover" alt="" />
+                        ) : (
+                            <Shield size={15} />
+                        )}
+                        {program.title}
+                    </span>
+                }
+                actions={
+                    <Link href={`/researcher/programs/${program.id}`} className="bs-btn-secondary">
+                        <ArrowLeft size={16} /> Back to Program
+                    </Link>
+                }
+            >
+                <div className="max-w-3xl">
                     <form onSubmit={submit} className="space-y-6">
                         {/* Vulnerability Summary */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Vulnerability Summary</h2>
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h2 className="bs-card-title">Vulnerability Summary</h2></div>
+                            <div className="space-y-5 px-6 py-5">
 
                             <Field label="Title" error={errors.title} required hint="Brief descriptive title of the vulnerability">
                                 <input className={inputCls} value={data.title} onChange={e => setData('title', e.target.value)} placeholder="e.g. SQL Injection in /api/users endpoint" />
@@ -125,6 +124,7 @@ export default function CreateReport({ program }) {
                                     <input className={inputCls} type="url" value={data.url} onChange={e => setData('url', e.target.value)} placeholder="https://..." />
                                 </Field>
                             </div>
+                            </div>
                         </div>
 
                         {/* CVSS 3.1 Calculator */}
@@ -132,22 +132,23 @@ export default function CreateReport({ program }) {
                             <CvssCalculator onScoreChange={handleCvssChange} />
                             {/* Hidden read-only display of auto-filled values */}
                             {data.cvss_score && (
-                                <div className="mt-2 grid grid-cols-2 gap-3">
+                                <div className="mt-3 grid grid-cols-2 gap-3">
                                     <div>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Auto-filled CVSS Score</p>
-                                        <input className={inputCls} readOnly value={data.cvss_score} />
+                                        <p className="mb-1 text-xs text-ink-muted">Auto-filled CVSS Score</p>
+                                        <input className={`${inputCls} bg-surface-muted`} readOnly value={data.cvss_score} />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Auto-filled CVSS Vector</p>
-                                        <input className={`${inputCls} font-mono text-xs`} readOnly value={data.cvss_vector} />
+                                        <p className="mb-1 text-xs text-ink-muted">Auto-filled CVSS Vector</p>
+                                        <input className={`${inputCls} bg-surface-muted font-mono text-xs`} readOnly value={data.cvss_vector} />
                                     </div>
                                 </div>
                             )}
                         </div>
 
                         {/* Detailed Report */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Detailed Report</h2>
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h2 className="bs-card-title">Detailed Report</h2></div>
+                            <div className="space-y-5 px-6 py-5">
 
                             <Field label="Description" error={errors.description} required hint="Describe the vulnerability in detail. What is it and how did you find it?">
                                 <textarea className={inputCls} rows={5} value={data.description} onChange={e => setData('description', e.target.value)} placeholder="Provide a clear, detailed description of the vulnerability..." />
@@ -164,20 +165,21 @@ export default function CreateReport({ program }) {
                             <Field label="Impact" error={errors.impact} required hint="Describe the potential impact if this vulnerability is exploited">
                                 <textarea className={inputCls} rows={4} value={data.impact} onChange={e => setData('impact', e.target.value)} placeholder="Describe the business and technical impact of this vulnerability..." />
                             </Field>
+                            </div>
                         </div>
 
                         {/* Responsible Disclosure Notice */}
-                        <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-700 p-4">
-                            <p className="text-sm text-blue-700 dark:text-blue-300">
-                                <strong>Responsible Disclosure:</strong> By submitting this report, you agree to follow responsible disclosure principles. Do not exploit the vulnerability beyond what is necessary for demonstration purposes, and do not share details publicly until the issue is resolved.
+                        <div className="rounded-card bg-surface-muted p-4">
+                            <p className="text-sm text-ink-soft">
+                                <strong className="font-semibold text-ink">Responsible Disclosure:</strong> By submitting this report, you agree to follow responsible disclosure principles. Do not exploit the vulnerability beyond what is necessary for demonstration purposes, and do not share details publicly until the issue is resolved.
                             </p>
                         </div>
 
                         <div className="flex items-center justify-end gap-3">
-                            <Link href={`/researcher/programs/${program.id}`} className="px-4 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300">
+                            <Link href={`/researcher/programs/${program.id}`} className="bs-btn-secondary">
                                 Cancel
                             </Link>
-                            <button type="submit" disabled={processing} className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-medium">
+                            <button type="submit" disabled={processing} className="bs-btn-primary px-6">
                                 {processing ? 'Submitting...' : 'Submit Report'}
                             </button>
                         </div>

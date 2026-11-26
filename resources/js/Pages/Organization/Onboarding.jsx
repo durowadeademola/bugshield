@@ -20,21 +20,21 @@ const COUNTRIES = [
 
 function StepIndicator({ currentStep }) {
     return (
-        <div className="flex items-center gap-0 mb-10">
+        <div className="mb-10 flex items-center justify-center gap-0">
             {STEPS.map((s, i) => (
                 <div key={s.id} className="flex items-center">
                     <div className={`flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all duration-300 ${
                         currentStep > s.id
-                            ? 'bg-blue-600 border-blue-600 text-white'
+                            ? 'border-navy bg-navy text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
                             : currentStep === s.id
-                                ? 'border-blue-600 text-blue-600 bg-white dark:bg-gray-900'
-                                : 'border-gray-300 dark:border-gray-600 text-gray-400'
+                                ? 'border-navy bg-surface text-ink dark:border-slate-100'
+                                : 'border-line-input bg-surface text-ink-muted'
                     }`}>
                         {currentStep > s.id ? <Check size={16} /> : s.icon}
                     </div>
                     {i < STEPS.length - 1 && (
                         <div className={`h-0.5 w-16 mx-1 transition-all duration-300 ${
-                            currentStep > s.id ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'
+                            currentStep > s.id ? 'bg-navy dark:bg-slate-100' : 'bg-line'
                         }`} />
                     )}
                 </div>
@@ -45,8 +45,8 @@ function StepIndicator({ currentStep }) {
 
 function FieldLabel({ children, required }) {
     return (
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            {children} {required && <span className="text-red-500">*</span>}
+        <label className="bs-label">
+            {children} {required && <span className="text-red-600 dark:text-red-400">*</span>}
         </label>
     );
 }
@@ -54,7 +54,7 @@ function FieldLabel({ children, required }) {
 function Input({ className = '', ...props }) {
     return (
         <input
-            className={`w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all ${className}`}
+            className={`bs-input ${className}`}
             {...props}
         />
     );
@@ -63,7 +63,7 @@ function Input({ className = '', ...props }) {
 function Textarea({ className = '', ...props }) {
     return (
         <textarea
-            className={`w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-all ${className}`}
+            className={`bs-input resize-none ${className}`}
             {...props}
         />
     );
@@ -109,24 +109,24 @@ export default function Onboarding({ existingOrg }) {
     return (
         <>
             <Head title="Set Up Your Organization — Bluestrike" />
-            <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col">
+            <div className="flex min-h-screen flex-col bg-canvas text-ink">
 
                 {/* Header */}
-                <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+                <header className="border-b border-line bg-surface">
                     <div className="max-w-xl mx-auto px-6 h-14 flex items-center justify-between">
-                        <div className="flex items-center gap-2 font-bold text-lg">
-                            <Shield size={20} className="text-blue-600" />
-                            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Bluestrike</span>
+                        <div className="bs-brand">
+                            <Shield size={20} className="text-ink" />
+                            <span>Bluestrike</span>
                         </div>
-                        <span className="text-sm text-gray-500">Organization Setup</span>
+                        <span className="text-sm text-ink-muted">Organization Setup</span>
                     </div>
                 </header>
 
                 <div className="flex-1 flex items-start justify-center py-10 px-4">
                     <div className="w-full max-w-xl">
                         <div className="mb-8 text-center">
-                            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Welcome to Bluestrike</h1>
-                            <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
+                            <h1 className="bs-page-title">Welcome to Bluestrike</h1>
+                            <p className="bs-page-subtitle">
                                 Let's set up your organization profile before you create your first bug bounty program.
                             </p>
                         </div>
@@ -141,16 +141,16 @@ export default function Onboarding({ existingOrg }) {
                                 exit={{ opacity: 0, x: -20 }}
                                 transition={{ duration: 0.25 }}
                             >
-                                <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm">
+                                <div className="bs-card p-8">
                                     <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-muted text-ink-muted">
                                             {STEPS[step - 1].icon}
                                         </div>
                                         <div>
-                                            <h2 className="font-semibold text-gray-900 dark:text-white">
+                                            <h2 className="bs-card-title">
                                                 {STEPS[step - 1].title}
                                             </h2>
-                                            <p className="text-xs text-gray-500">{STEPS[step - 1].desc}</p>
+                                            <p className="text-sm text-ink-muted">{STEPS[step - 1].desc}</p>
                                         </div>
                                     </div>
 
@@ -162,14 +162,14 @@ export default function Onboarding({ existingOrg }) {
                                                 <div>
                                                     <FieldLabel>Company Logo</FieldLabel>
                                                     <div className="flex items-center gap-4">
-                                                        <div className="w-20 h-20 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 flex items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-800">
+                                                        <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-line-input bg-surface-muted">
                                                             {logoPreview ? (
                                                                 <img src={logoPreview} alt="Logo preview" className="w-full h-full object-contain" />
                                                             ) : (
-                                                                <Upload size={24} className="text-gray-400" />
+                                                                <Upload size={24} className="text-ink-muted" />
                                                             )}
                                                         </div>
-                                                        <label className="cursor-pointer px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                                        <label className="bs-btn-secondary cursor-pointer">
                                                             <span>Upload Logo</span>
                                                             <input type="file" accept="image/*" onChange={handleLogoChange} className="hidden" />
                                                         </label>
@@ -184,7 +184,7 @@ export default function Onboarding({ existingOrg }) {
                                                         onChange={e => setData('name', e.target.value)}
                                                         placeholder="e.g. Access Bank Plc"
                                                     />
-                                                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+                                                    {errors.name && <p className="bs-input-error">{errors.name}</p>}
                                                 </div>
 
                                                 <div>
@@ -195,7 +195,7 @@ export default function Onboarding({ existingOrg }) {
                                                         onChange={e => setData('email', e.target.value)}
                                                         placeholder="security@yourcompany.com"
                                                     />
-                                                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                                                    {errors.email && <p className="bs-input-error">{errors.email}</p>}
                                                 </div>
 
                                                 <div>
@@ -206,7 +206,7 @@ export default function Onboarding({ existingOrg }) {
                                                         onChange={e => setData('website', e.target.value)}
                                                         placeholder="https://yourcompany.com"
                                                     />
-                                                    {errors.website && <p className="text-red-500 text-xs mt-1">{errors.website}</p>}
+                                                    {errors.website && <p className="bs-input-error">{errors.website}</p>}
                                                 </div>
 
                                                 <div>
@@ -239,7 +239,7 @@ export default function Onboarding({ existingOrg }) {
                                                     <select
                                                         value={data.country}
                                                         onChange={e => setData('country', e.target.value)}
-                                                        className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                                        className="bs-input"
                                                     >
                                                         {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
                                                     </select>
@@ -270,21 +270,21 @@ export default function Onboarding({ existingOrg }) {
                                         {/* ── STEP 3: Review ── */}
                                         {step === 3 && (
                                             <div className="space-y-4">
-                                                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                                                <p className="mb-4 text-sm text-ink-muted">
                                                     Review your organization details below before submitting.
                                                 </p>
-                                                <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl mb-4">
+                                                <div className="mb-4 flex items-center gap-4 rounded-xl bg-surface-muted p-4">
                                                     {logoPreview ? (
-                                                        <img src={logoPreview} alt="Logo" className="w-16 h-16 rounded-xl object-contain border border-gray-200 dark:border-gray-700" />
+                                                        <img src={logoPreview} alt="Logo" className="h-16 w-16 rounded-xl bg-surface object-contain shadow-card" />
                                                     ) : (
-                                                        <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-2xl font-bold text-white">
+                                                        <div className="bs-avatar h-16 w-16 rounded-xl bg-surface text-2xl shadow-card">
                                                             {data.name[0] || 'O'}
                                                         </div>
                                                     )}
                                                     <div>
-                                                        <p className="font-semibold text-gray-900 dark:text-white">{data.name || 'Organization Name'}</p>
-                                                        <p className="text-sm text-gray-500">{data.email}</p>
-                                                        {data.website && <p className="text-sm text-blue-600">{data.website}</p>}
+                                                        <p className="font-semibold text-ink">{data.name || 'Organization Name'}</p>
+                                                        <p className="text-sm text-ink-muted">{data.email}</p>
+                                                        {data.website && <p className="text-sm font-medium text-ink">{data.website}</p>}
                                                     </div>
                                                 </div>
                                                 {[
@@ -294,26 +294,26 @@ export default function Onboarding({ existingOrg }) {
                                                     ['Address', data.address],
                                                 ].filter(([, v]) => v).map(([label, value]) => (
                                                     <div key={label} className="flex gap-2 text-sm">
-                                                        <span className="text-gray-500 w-20 flex-shrink-0">{label}:</span>
-                                                        <span className="text-gray-900 dark:text-white">{value}</span>
+                                                        <span className="w-20 flex-shrink-0 text-ink-muted">{label}:</span>
+                                                        <span className="text-ink">{value}</span>
                                                     </div>
                                                 ))}
                                                 {data.description && (
                                                     <div className="text-sm mt-2">
-                                                        <span className="text-gray-500 block mb-1">Description:</span>
-                                                        <span className="text-gray-900 dark:text-white text-xs leading-relaxed">{data.description}</span>
+                                                        <span className="mb-1 block text-ink-muted">Description:</span>
+                                                        <span className="text-sm leading-relaxed text-ink-soft">{data.description}</span>
                                                     </div>
                                                 )}
                                             </div>
                                         )}
 
                                         {/* Navigation */}
-                                        <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+                                        <div className="flex items-center justify-between mt-8 pt-6 border-t border-line">
                                             <button
                                                 type="button"
                                                 onClick={() => setStep(s => s - 1)}
                                                 disabled={step === 1}
-                                                className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                                                className="bs-btn-ghost disabled:opacity-30"
                                             >
                                                 <ChevronLeft size={16} /> Previous
                                             </button>
@@ -323,7 +323,7 @@ export default function Onboarding({ existingOrg }) {
                                                     type="button"
                                                     onClick={() => setStep(s => s + 1)}
                                                     disabled={!canProceed()}
-                                                    className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                                    className="bs-btn-primary px-6"
                                                 >
                                                     Continue <ChevronRight size={16} />
                                                 </button>
@@ -331,7 +331,7 @@ export default function Onboarding({ existingOrg }) {
                                                 <button
                                                     type="submit"
                                                     disabled={processing}
-                                                    className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                                                    className="bs-btn-primary px-6"
                                                 >
                                                     {processing ? 'Saving...' : 'Complete Setup'}
                                                     <Check size={16} />
@@ -343,7 +343,7 @@ export default function Onboarding({ existingOrg }) {
                             </motion.div>
                         </AnimatePresence>
 
-                        <p className="text-center text-xs text-gray-400 mt-4">
+                        <p className="mt-4 text-center text-sm text-ink-muted">
                             You can update these details later from your organization settings.
                         </p>
                     </div>

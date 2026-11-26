@@ -1,122 +1,125 @@
 import { Head, Link } from '@inertiajs/react';
 import DashboardLayout from '@/Layouts/DashboardLayout';
 import StatusBadge from '@/Components/StatusBadge';
-import { ArrowLeft, Shield, ExternalLink, Send } from 'lucide-react';
+import { ArrowLeft, Shield, ExternalLink, Send, Globe, Lock } from 'lucide-react';
 
 export default function ShowProgram({ program, hasSubmitted }) {
     const org = program.organization;
     const bountyRanges = [
-        { label: 'Critical', value: program.critical_bounty_range, color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/20' },
-        { label: 'High', value: program.high_bounty_range, color: 'text-orange-600 dark:text-orange-400', bg: 'bg-orange-50 dark:bg-orange-900/20' },
-        { label: 'Medium', value: program.medium_bounty_range, color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-900/20' },
-        { label: 'Low', value: program.low_bounty_range, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-        { label: 'Informational', value: program.informational_bounty_range, color: 'text-gray-600 dark:text-gray-400', bg: 'bg-gray-50 dark:bg-gray-800' },
+        { label: 'Critical', value: program.critical_bounty_range, dot: 'bg-red-500' },
+        { label: 'High', value: program.high_bounty_range, dot: 'bg-orange-500' },
+        { label: 'Medium', value: program.medium_bounty_range, dot: 'bg-amber-500' },
+        { label: 'Low', value: program.low_bounty_range, dot: 'bg-blue-500' },
+        { label: 'Informational', value: program.informational_bounty_range, dot: 'bg-slate-400' },
     ].filter(r => r.value);
 
     return (
         <>
             <Head title={program.title} />
-            <DashboardLayout>
-                <div className="mb-4">
-                    <Link href="/researcher/programs" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400">
-                        <ArrowLeft size={14} /> Back to Programs
-                    </Link>
-                </div>
-
-                {/* Header */}
-                <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-6">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-4">
-                            {program.logo_path ? (
-                                <img src={`/storage/${program.logo_path}`} className="w-16 h-16 rounded-xl object-cover" alt="" />
-                            ) : (
-                                <div className="w-16 h-16 rounded-xl bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-                                    <Shield size={28} className="text-blue-600 dark:text-blue-300" />
-                                </div>
-                            )}
-                            <div>
-                                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{program.title}</h1>
-                                <div className="flex items-center gap-2 mt-1">
-                                    <span className="text-sm text-gray-500 dark:text-gray-400">{org?.name}</span>
-                                    {org?.website && (
-                                        <a href={org.website} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
-                                            <ExternalLink size={12} />
-                                        </a>
-                                    )}
-                                </div>
-                                <div className="flex items-center gap-2 mt-1">
-                                    <StatusBadge status={program.type} />
-                                    <span className="text-xs text-gray-400">{program.is_public ? '🌐 Public' : '🔒 Private'}</span>
-                                </div>
-                            </div>
-                        </div>
-
+            <DashboardLayout
+                title={program.title}
+                subtitle={
+                    <span className="inline-flex items-center gap-1.5">
+                        {org?.name}
+                        {org?.website && (
+                            <a href={org.website} target="_blank" rel="noopener noreferrer" className="text-ink-muted hover:text-ink">
+                                <ExternalLink size={13} />
+                            </a>
+                        )}
+                    </span>
+                }
+                actions={
+                    <>
+                        <Link href="/researcher/programs" className="bs-btn-secondary">
+                            <ArrowLeft size={16} /> Back to Programs
+                        </Link>
                         {hasSubmitted ? (
                             <div className="flex flex-col items-end">
-                                <span className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 rounded-lg text-sm">Already Submitted</span>
-                                <Link href="/researcher/submissions" className="text-xs text-blue-500 hover:underline mt-1">View your submission</Link>
+                                <span className="bs-btn pointer-events-none bg-surface-muted text-ink-muted">Already Submitted</span>
                             </div>
                         ) : (
-                            <Link
-                                href={`/researcher/programs/${program.id}/submit`}
-                                className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
-                            >
+                            <Link href={`/researcher/programs/${program.id}/submit`} className="bs-btn-primary">
                                 <Send size={16} /> Submit Report
                             </Link>
                         )}
+                    </>
+                }
+            >
+                {/* Overview */}
+                <div className="bs-card mb-6 p-6">
+                    <div className="flex items-center gap-4">
+                        {program.logo_path ? (
+                            <img src={`/storage/${program.logo_path}`} className="h-14 w-14 rounded-xl object-cover" alt="" />
+                        ) : (
+                            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface-muted">
+                                <Shield size={24} className="text-ink-muted" />
+                            </div>
+                        )}
+                        <div className="flex flex-wrap items-center gap-2">
+                            <StatusBadge status={program.type} />
+                            <span className="bs-badge bg-surface-muted text-ink-soft">
+                                {program.is_public ? <><Globe size={12} /> Public</> : <><Lock size={12} /> Private</>}
+                            </span>
+                            {hasSubmitted && (
+                                <Link href="/researcher/submissions" className="text-sm font-medium text-ink hover:underline">View your submission</Link>
+                            )}
+                        </div>
                     </div>
-                    <p className="mt-4 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{program.description}</p>
+                    <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-soft">{program.description}</p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-2 space-y-5">
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h2 className="font-semibold text-gray-900 dark:text-white mb-3">In Scope</h2>
-                            <pre className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap font-sans">{program.in_scope}</pre>
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    <div className="space-y-6 lg:col-span-2">
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h2 className="bs-card-title">In Scope</h2></div>
+                            <pre className="whitespace-pre-wrap px-6 py-5 font-sans text-sm text-ink-soft">{program.in_scope}</pre>
                         </div>
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h2 className="font-semibold text-gray-900 dark:text-white mb-3">Out of Scope</h2>
-                            <pre className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap font-sans">{program.out_of_scope}</pre>
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h2 className="bs-card-title">Out of Scope</h2></div>
+                            <pre className="whitespace-pre-wrap px-6 py-5 font-sans text-sm text-ink-soft">{program.out_of_scope}</pre>
                         </div>
                         {program.policy && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <h2 className="font-semibold text-gray-900 dark:text-white mb-3">Disclosure Policy</h2>
-                                <pre className="text-sm text-gray-600 dark:text-gray-300 whitespace-pre-wrap font-sans">{program.policy}</pre>
+                            <div className="bs-card overflow-hidden">
+                                <div className="bs-card-header"><h2 className="bs-card-title">Disclosure Policy</h2></div>
+                                <pre className="whitespace-pre-wrap px-6 py-5 font-sans text-sm text-ink-soft">{program.policy}</pre>
                             </div>
                         )}
                     </div>
 
-                    <div className="space-y-5">
+                    <div className="space-y-6">
                         {bountyRanges.length > 0 && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                                <h2 className="font-semibold text-gray-900 dark:text-white mb-4">Rewards (NGN)</h2>
-                                <div className="space-y-2">
+                            <div className="bs-card overflow-hidden">
+                                <div className="bs-card-header"><h2 className="bs-card-title">Rewards (NGN)</h2></div>
+                                <div className="divide-y divide-line">
                                     {bountyRanges.map(r => (
-                                        <div key={r.label} className={`flex justify-between items-center px-3 py-2 rounded-lg ${r.bg}`}>
-                                            <span className="text-sm text-gray-600 dark:text-gray-300">{r.label}</span>
-                                            <span className={`text-sm font-bold ${r.color}`}>₦{r.value}</span>
+                                        <div key={r.label} className="flex items-center justify-between px-6 py-3">
+                                            <span className="flex items-center gap-2 text-sm text-ink-soft">
+                                                <span className={`h-2 w-2 rounded-full ${r.dot}`} />
+                                                {r.label}
+                                            </span>
+                                            <span className="text-sm font-semibold tabular-nums text-ink">₦{r.value}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                         )}
 
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                            <h2 className="font-semibold text-gray-900 dark:text-white mb-3">Program Details</h2>
-                            <div className="space-y-2 text-sm">
+                        <div className="bs-card overflow-hidden">
+                            <div className="bs-card-header"><h2 className="bs-card-title">Program Details</h2></div>
+                            <div className="divide-y divide-line text-sm">
                                 {program.response_sla && (
-                                    <div className="flex justify-between">
-                                        <span className="text-gray-500 dark:text-gray-400">Response SLA</span>
-                                        <span className="text-gray-900 dark:text-white">{program.response_sla}</span>
+                                    <div className="flex justify-between px-6 py-3">
+                                        <span className="text-ink-muted">Response SLA</span>
+                                        <span className="text-ink">{program.response_sla}</span>
                                     </div>
                                 )}
-                                <div className="flex justify-between">
-                                    <span className="text-gray-500 dark:text-gray-400">Total Reports</span>
-                                    <span className="text-gray-900 dark:text-white">{program.total_reports ?? 0}</span>
+                                <div className="flex justify-between px-6 py-3">
+                                    <span className="text-ink-muted">Total Reports</span>
+                                    <span className="text-ink">{program.total_reports ?? 0}</span>
                                 </div>
-                                <div className="flex justify-between">
-                                    <span className="text-gray-500 dark:text-gray-400">Currency</span>
-                                    <span className="text-gray-900 dark:text-white">{program.currency || 'NGN'}</span>
+                                <div className="flex justify-between px-6 py-3">
+                                    <span className="text-ink-muted">Currency</span>
+                                    <span className="text-ink">{program.currency || 'NGN'}</span>
                                 </div>
                             </div>
                         </div>
@@ -124,7 +127,7 @@ export default function ShowProgram({ program, hasSubmitted }) {
                         {!hasSubmitted && (
                             <Link
                                 href={`/researcher/programs/${program.id}/submit`}
-                                className="flex items-center justify-center gap-2 w-full py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-medium"
+                                className="bs-btn-primary w-full py-3"
                             >
                                 <Send size={16} /> Submit a Report
                             </Link>

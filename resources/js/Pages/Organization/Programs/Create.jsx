@@ -4,14 +4,14 @@ import { ArrowLeft } from 'lucide-react';
 
 const Field = ({ label, error, children, hint }) => (
     <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{label}</label>
+        <label className="bs-label">{label}</label>
         {children}
-        {hint && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {hint && <p className="mt-1.5 text-xs text-ink-muted">{hint}</p>}
+        {error && <p className="bs-input-error">{error}</p>}
     </div>
 );
 
-const inputCls = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500';
+const inputCls = 'bs-input';
 
 export default function CreateProgram() {
     const { data, setData, post, processing, errors } = useForm({
@@ -40,20 +40,20 @@ export default function CreateProgram() {
     return (
         <>
             <Head title="Create Program" />
-            <DashboardLayout>
-                <div className="max-w-3xl mx-auto">
-                    <div className="mb-6">
-                        <Link href="/org/security/bug-bounty" className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-3">
-                            <ArrowLeft size={14} /> Back to Programs
-                        </Link>
-                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Create New Program</h1>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Set up a security program to start receiving vulnerability reports.</p>
-                    </div>
-
+            <DashboardLayout
+                title="Create New Program"
+                subtitle="Set up a security program to start receiving vulnerability reports."
+                actions={
+                    <Link href="/org/security/bug-bounty" className="bs-btn-secondary">
+                        <ArrowLeft size={16} /> Back to Programs
+                    </Link>
+                }
+            >
+                <div className="max-w-3xl">
                     <form onSubmit={submit} className="space-y-6">
                         {/* Basic Info */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Basic Information</h2>
+                        <div className="bs-card space-y-5 p-6">
+                            <h2 className="bs-card-title">Basic Information</h2>
 
                             <Field label="Program Title" error={errors.title}>
                                 <input className={inputCls} value={data.title} onChange={e => setData('title', e.target.value)} placeholder="e.g. Acme Corp Bug Bounty" />
@@ -74,24 +74,24 @@ export default function CreateProgram() {
                             <Field label="Visibility" error={errors.is_public}>
                                 <div className="flex gap-4">
                                     <label className="flex items-center gap-2 cursor-pointer">
-                                        <input type="radio" checked={data.is_public} onChange={() => setData('is_public', true)} className="text-blue-600" />
-                                        <span className="text-sm text-gray-700 dark:text-gray-300">Public</span>
+                                        <input type="radio" checked={data.is_public} onChange={() => setData('is_public', true)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                        <span className="text-sm text-ink">Public</span>
                                     </label>
                                     <label className="flex items-center gap-2 cursor-pointer">
-                                        <input type="radio" checked={!data.is_public} onChange={() => setData('is_public', false)} className="text-blue-600" />
-                                        <span className="text-sm text-gray-700 dark:text-gray-300">Private (invite-only)</span>
+                                        <input type="radio" checked={!data.is_public} onChange={() => setData('is_public', false)} className="h-4 w-4 border-line-input text-navy focus:ring-navy dark:bg-surface-muted" />
+                                        <span className="text-sm text-ink">Private (invite-only)</span>
                                     </label>
                                 </div>
                             </Field>
 
                             <Field label="Program Logo" error={errors.logo} hint="Optional. PNG, JPG up to 2MB">
-                                <input type="file" accept="image/*" onChange={e => setData('logo', e.target.files[0])} className="text-sm text-gray-600 dark:text-gray-300" />
+                                <input type="file" accept="image/*" onChange={e => setData('logo', e.target.files[0])} className="block w-full text-sm text-ink-muted file:mr-3 file:rounded-lg file:border-0 file:bg-surface-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-line" />
                             </Field>
                         </div>
 
                         {/* Scope */}
-                        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                            <h2 className="text-base font-semibold text-gray-900 dark:text-white">Scope & Assets</h2>
+                        <div className="bs-card space-y-5 p-6">
+                            <h2 className="bs-card-title">Scope & Assets</h2>
 
                             <Field label="Assets" error={errors.asset} hint="Comma-separated list of domains, apps, or systems">
                                 <textarea className={inputCls} rows={3} value={data.asset} onChange={e => setData('asset', e.target.value)} placeholder="*.example.com, api.example.com, iOS App" />
@@ -116,9 +116,9 @@ export default function CreateProgram() {
 
                         {/* Bounty Ranges */}
                         {data.type === 'bug_bounty' && (
-                            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 space-y-4">
-                                <h2 className="text-base font-semibold text-gray-900 dark:text-white">Bounty Ranges (NGN)</h2>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">Set reward ranges for each severity level. Leave blank for no bounty on that level.</p>
+                            <div className="bs-card space-y-5 p-6">
+                                <h2 className="bs-card-title">Bounty Ranges (NGN)</h2>
+                                <p className="-mt-3 text-sm text-ink-muted">Set reward ranges for each severity level. Leave blank for no bounty on that level.</p>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <Field label="Critical" error={errors.critical_bounty_range}>
@@ -141,10 +141,10 @@ export default function CreateProgram() {
                         )}
 
                         <div className="flex items-center justify-end gap-3">
-                            <Link href="/org/security/bug-bounty" className="px-4 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800">
+                            <Link href="/org/security/bug-bounty" className="bs-btn-secondary">
                                 Cancel
                             </Link>
-                            <button type="submit" disabled={processing} className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-medium">
+                            <button type="submit" disabled={processing} className="bs-btn-primary px-6">
                                 {processing ? 'Creating...' : 'Create Program'}
                             </button>
                         </div>

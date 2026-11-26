@@ -1,13 +1,5 @@
-import React from 'react';
-import { usePage } from '@inertiajs/react';
+import MarketingPage from '@/Components/Marketing/MarketingPage';
 
 export default function Company() {
-    const { user } = usePage().props;
-
-    return (
-        <div>
-        <h1>{user.name}</h1>
-        </div>
-    );
+    return <MarketingPage title="Company" />;
 }
-  

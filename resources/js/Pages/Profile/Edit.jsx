@@ -14,59 +14,61 @@ export default function Edit({ mustVerifyEmail, status }) {
     return (
         <>
             <Head title="Profile Settings" />
-            <DashboardLayout>
+            <DashboardLayout
+                title="Profile"
+                subtitle="Manage your account details, password and sign-in security."
+            >
                 <div className="space-y-6">
-                    {/* Profile Header Card */}
-                    <div className="bg-white dark:bg-gray-900 dark:text-white text-gray-900 p-6 rounded-xl shadow">
-                        <h2 className="text-2xl font-bold mb-4">Profile</h2>
+                    {/* Identity summary */}
+                    <div className="bs-card flex items-center gap-4 px-6 py-5">
+                        <div className="bs-avatar h-14 w-14 text-lg">
+                            {user?.name?.charAt(0)?.toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                            <p className="truncate text-[1.05rem] font-semibold text-ink">{user?.name}</p>
+                            {user?.email && <p className="truncate text-sm text-ink-muted">{user.email}</p>}
+                        </div>
+                    </div>
 
-                        <div className="flex items-center gap-4 mb-6">
-                            <div className="w-20 h-20 rounded-full bg-yellow-200 flex items-center justify-center text-3xl font-bold text-blue-900">
-                                {user?.name?.charAt(0)}
+                    <UpdateProfileInformationForm
+                        mustVerifyEmail={mustVerifyEmail}
+                        status={status}
+                        className="max-w-2xl"
+                    />
+
+                    <UpdatePasswordForm className="max-w-2xl" />
+
+                    {/* Two Factor Authentication Section */}
+                    <section className="bs-card">
+                        <header className="bs-card-header">
+                            <div>
+                                <h2 className="bs-card-title">Two-factor authentication</h2>
+                                <p className="bs-card-desc">
+                                    Add a second step to your sign-in with an email code or an authenticator app.
+                                </p>
                             </div>
-                            <div className="text-xl font-semibold">
-                                {user?.name?.toUpperCase()}
+                        </header>
+
+                        <div className="divide-y divide-line">
+                            <div className="px-6 py-5">
+                                <h3 className="mb-4 font-sans text-[0.95rem] font-semibold tracking-normal text-ink">Email code</h3>
+                                <EmailTwoFactorSetting user={user} />
+                            </div>
+
+                            <div className="px-6 py-5">
+                                <h3 className="mb-4 font-sans text-[0.95rem] font-semibold tracking-normal text-ink">Authenticator app</h3>
+                                <TotpTwoFactorSetting />
                             </div>
                         </div>
-
-                        <UpdateProfileInformationForm
-                            mustVerifyEmail={mustVerifyEmail}
-                            status={status}
-                            className="max-w-2xl"
-                        />
-                    </div>
-
-                    {/* Password Management Section */}
-                    <div className="bg-white dark:bg-gray-900 dark:text-white text-gray-900 p-6 rounded-xl shadow">
-                        <UpdatePasswordForm className="max-w-2xl" />
-                    </div>
-
-                     {/* Two Factor Authentication Section */}
-                    <div className="bg-white dark:bg-gray-900 dark:text-white text-gray-900 p-6 rounded-xl shadow space-y-6">
-                        <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">Two-Factor Authentication</h2>
-
-                        <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-                            <EmailTwoFactorSetting user={user} />
-                        </div>
-
-                        <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-                            <TotpTwoFactorSetting />
-                        </div>
-                    </div>
+                    </section>
 
                     {/* KYC Form Information */}
-                    <div className='bg-white dark:bg-gray-900 dark:text-white text-gray-900 p-6 rounded-xl shadow space-y-6'>
-                        <KYCForm className="max-w-2xl" />
-                    </div>
-
+                    <KYCForm className="max-w-2xl" />
 
                     {/* Delete Account Section */}
-                    <div className="bg-white dark:bg-gray-900 dark:text-white text-gray-900 p-6 rounded-xl shadow">
-                        <DeleteUserForm className="max-w-2xl" />
-                    </div>
+                    <DeleteUserForm className="max-w-2xl" />
                 </div>
             </DashboardLayout>
         </>
     );
 }
-

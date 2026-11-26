@@ -39,25 +39,25 @@ export default function DeleteUserForm({ className = '' }) {
     };
 
     return (
-        <section className={`space-y-6 ${className}`}>
-            <header>
-                <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
-                    Delete Account
-                </h2>
-
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Once your account is deleted, all of its resources and data
-                    will be permanently deleted. Before deleting your account,
-                    please download any data or information that you wish to
-                    retain.
-                </p>
+        <section className="bs-card">
+            <header className="bs-card-header">
+                <div>
+                    <h2 className="bs-card-title">Delete account</h2>
+                    <p className="bs-card-desc">
+                        Once your account is deleted, all of its resources and data
+                        will be permanently deleted. Before deleting your account,
+                        please download any data or information that you wish to
+                        retain.
+                    </p>
+                </div>
             </header>
 
-            <DangerButton onClick={confirmUserDeletion}>
-                Delete Account
-            </DangerButton>
+            <div className={`p-6 ${className}`}>
+                <DangerButton onClick={confirmUserDeletion}>
+                    Delete account
+                </DangerButton>
+            </div>
 
-            {/* ✅ Use Dialogue modal */}
             <Dialogue
                 isOpen={showConfirmModal}
                 onClose={closeModal}
@@ -69,24 +69,23 @@ export default function DeleteUserForm({ className = '' }) {
                     <>
                         Once your account is deleted, all resources and data will be lost. Bluestrike would not recover your account. <br />
                         Please enter your password to confirm.
-                        <div className="mt-6 text-left">
+                        <span className="mt-5 block text-left">
                             <input
                                 type="password"
                                 name="password"
                                 ref={passwordInput}
                                 value={data.password}
                                 onChange={(e) => setData('password', e.target.value)}
-                                className="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring focus:ring-red-500"
+                                className="bs-input"
                                 placeholder="Password"
                             />
                             {errors.password && (
-                                <div className="mt-2 text-red-500 text-sm">{errors.password}</div>
+                                <span className="bs-input-error block">{errors.password}</span>
                             )}
-                        </div>
+                        </span>
                     </>
                 }
             />
-
         </section>
     );
 }

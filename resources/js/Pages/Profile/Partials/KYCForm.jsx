@@ -4,94 +4,98 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Transition } from '@headlessui/react';
 import { Link, useForm, usePage } from '@inertiajs/react';
+import { ShieldCheck } from 'lucide-react';
 
-export default function KYCForm({
-
-}) {
+export default function KYCForm({ className = '' }) {
     return (
-        <section className=''>
-            <header>
-                <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
-                    KYC Information
-                </h2>
-
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Submit your KYC Information to enable us verify your identity.
-                </p>
+        <section className="bs-card">
+            <header className="bs-card-header">
+                <div>
+                    <h2 className="bs-card-title">KYC information</h2>
+                    <p className="bs-card-desc">
+                        Submit your KYC information to enable us to verify your identity.
+                    </p>
+                </div>
             </header>
 
-            {/* <form onSubmit={submit} className="mt-6 space-y-6">
-                <div>
-                    <InputLabel htmlFor="name" value="Name" />
+            {/* KYC submission form is not built yet. */}
+            <div className={`flex items-center gap-3 px-6 py-5 text-sm text-ink-muted ${className}`}>
+                <ShieldCheck size={18} className="flex-shrink-0" />
+                Identity verification will be available here soon.
+            </div>
 
-                    <TextInput
-                        id="name"
-                        className="mt-1 block w-full"
-                        value={data.name}
-                        onChange={(e) => setData('name', e.target.value)}
-                        required
-                        isFocused
-                        autoComplete="name"
-                    />
-
-                    <InputError className="mt-2" message={errors.name} />
-                </div>
-
-                <div>
-                    <InputLabel htmlFor="email" value="Email" />
-
-                    <TextInput
-                        id="email"
-                        type="email"
-                        className="mt-1 block w-full"
-                        value={data.email}
-                        onChange={(e) => setData('email', e.target.value)}
-                        required
-                        autoComplete="username"
-                    />
-
-                    <InputError className="mt-2" message={errors.email} />
-                </div>
-
-                {mustVerifyEmail && user.email_verified_at === null && (
+                {/* <form onSubmit={submit} className="mt-6 space-y-6">
                     <div>
-                        <p className="mt-2 text-sm text-gray-800 dark:text-gray-200">
-                            Your email address is unverified.
-                            <Link
-                                href={route('verification.send')}
-                                method="post"
-                                as="button"
-                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
-                            >
-                                Click here to re-send the verification email.
-                            </Link>
-                        </p>
-
-                        {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
-                                A new verification link has been sent to your
-                                email address.
-                            </div>
-                        )}
+                        <InputLabel htmlFor="name" value="Name" />
+    
+                        <TextInput
+                            id="name"
+                            className="mt-1 block w-full"
+                            value={data.name}
+                            onChange={(e) => setData('name', e.target.value)}
+                            required
+                            isFocused
+                            autoComplete="name"
+                        />
+    
+                        <InputError className="mt-2" message={errors.name} />
                     </div>
-                )}
-
-                <div className="flex items-center gap-4">
-                    <PrimaryButton disabled={processing}>Save Changes</PrimaryButton>
-
-                    <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Saved.
-                        </p>
-                    </Transition>
-                </div>
-            </form> */}
+    
+                    <div>
+                        <InputLabel htmlFor="email" value="Email" />
+    
+                        <TextInput
+                            id="email"
+                            type="email"
+                            className="mt-1 block w-full"
+                            value={data.email}
+                            onChange={(e) => setData('email', e.target.value)}
+                            required
+                            autoComplete="username"
+                        />
+    
+                        <InputError className="mt-2" message={errors.email} />
+                    </div>
+    
+                    {mustVerifyEmail && user.email_verified_at === null && (
+                        <div>
+                            <p className="mt-2 text-sm text-gray-800 dark:text-gray-200">
+                                Your email address is unverified.
+                                <Link
+                                    href={route('verification.send')}
+                                    method="post"
+                                    as="button"
+                                    className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
+                                >
+                                    Click here to re-send the verification email.
+                                </Link>
+                            </p>
+    
+                            {status === 'verification-link-sent' && (
+                                <div className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
+                                    A new verification link has been sent to your
+                                    email address.
+                                </div>
+                            )}
+                        </div>
+                    )}
+    
+                    <div className="flex items-center gap-4">
+                        <PrimaryButton disabled={processing}>Save Changes</PrimaryButton>
+    
+                        <Transition
+                            show={recentlySuccessful}
+                            enter="transition ease-in-out"
+                            enterFrom="opacity-0"
+                            leave="transition ease-in-out"
+                            leaveTo="opacity-0"
+                        >
+                            <p className="text-sm text-gray-600 dark:text-gray-400">
+                                Saved.
+                            </p>
+                        </Transition>
+                    </div>
+                </form> */}
         </section>
     );
 }

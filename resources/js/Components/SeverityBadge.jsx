@@ -1,13 +1,14 @@
+const SEVERITY = {
+    critical: 'bg-red-50 text-red-700 dark:bg-red-400/10 dark:text-red-300',
+    high: 'bg-orange-50 text-orange-700 dark:bg-orange-400/10 dark:text-orange-300',
+    medium: 'bg-amber-50 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300',
+    low: 'bg-blue-50 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300',
+    informational: 'bg-surface-muted text-ink-soft',
+};
+
 export default function SeverityBadge({ severity }) {
-    const map = {
-        critical: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
-        high: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
-        medium: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-        low: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-        informational: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
-    };
     return (
-        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${map[severity] || map.informational}`}>
+        <span className={`bs-badge capitalize ${SEVERITY[severity] || SEVERITY.informational}`}>
             {severity || 'N/A'}
         </span>
     );

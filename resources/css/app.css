@@ -1,3 +1,212 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Bluestrike design system — mirrors Blueflow's look: Inter body copy,
+   Clash Display headlines, a near-monochrome app shell (pale blue-grey
+   canvas, white hairline cards, slate text, navy as the only strong
+   accent) and a light-by-default theme with a manual dark toggle.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@font-face {
+    font-family: 'Clash Display';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/clash-display/ClashDisplay-500.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Clash Display';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/clash-display/ClashDisplay-600.woff2') format('woff2');
+}
+
+@layer base {
+    /* Colour tokens as RGB triplets (consumed by tailwind.config.js). */
+    :root {
+        --bs-canvas: 236 239 244;        /* #eceff4 */
+        --bs-surface: 255 255 255;       /* #ffffff */
+        --bs-surface-muted: 241 244 248; /* #f1f4f8 */
+        --bs-line: 226 230 236;          /* #e2e6ec */
+        --bs-input-line: 207 213 222;    /* #cfd5de */
+        --bs-ink: 15 23 42;              /* #0f172a */
+        --bs-ink-soft: 71 85 105;        /* #475569 */
+        --bs-ink-muted: 100 116 139;     /* #64748b */
+        --vh: 1vh;
+    }
+
+    .dark {
+        --bs-canvas: 13 15 19;           /* #0d0f13 */
+        --bs-surface: 21 24 30;          /* #15181e */
+        --bs-surface-muted: 29 33 41;    /* #1d2129 */
+        --bs-line: 38 42 49;             /* #262a31 */
+        --bs-input-line: 51 57 68;       /* #333944 */
+        --bs-ink: 241 245 249;           /* #f1f5f9 */
+        --bs-ink-soft: 203 213 225;      /* #cbd5e1 */
+        --bs-ink-muted: 148 163 184;     /* #94a3b8 */
+        color-scheme: dark;
+    }
+
+    html {
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Headlines use the display face everywhere, so every page picks up the
+       Blueflow type pairing without each heading needing `font-display`. */
+    h1,
+    h2,
+    h3 {
+        font-family: theme('fontFamily.display');
+        letter-spacing: -0.02em;
+    }
+
+    h1 {
+        font-weight: 600;
+    }
+}
+
+@layer components {
+    /* ── Cards: white surface, hairline border, 14px radius. ── */
+    .bs-card {
+        @apply rounded-card bg-surface shadow-card;
+    }
+
+    .bs-card-header {
+        @apply flex items-center justify-between gap-4 border-b border-line px-6 py-4;
+    }
+
+    .bs-card-title {
+        @apply font-sans text-[1.05rem] font-semibold tracking-normal text-ink;
+    }
+
+    .bs-card-desc {
+        @apply mt-0.5 text-sm text-ink-muted;
+    }
+
+    /* ── Page header: big display-font title + muted summary line. ── */
+    .bs-page-title {
+        @apply font-display text-3xl font-semibold leading-tight tracking-display text-ink md:text-[2.1rem];
+    }
+
+    .bs-page-subtitle {
+        @apply mt-1.5 text-[0.95rem] text-ink-muted;
+    }
+
+    /* ── KPI strip: one joined card; each stat draws a hairline on its left
+         and top edge and the strip clips the outer ones, so dividers come out
+         right however many columns the grid wraps into. ── */
+    .bs-kpis {
+        @apply grid overflow-hidden rounded-card bg-surface shadow-card;
+    }
+
+    .bs-kpi {
+        @apply px-6 py-5;
+        box-shadow: -1px 0 0 rgb(var(--bs-line)), 0 -1px 0 rgb(var(--bs-line));
+    }
+
+    .bs-kpi-label {
+        @apply text-[0.95rem] text-ink-soft;
+    }
+
+    .bs-kpi-value {
+        @apply mt-1.5 font-sans text-[1.9rem] font-semibold leading-tight tracking-display tabular-nums text-ink;
+    }
+
+    .bs-kpi-desc {
+        @apply mt-1 truncate text-sm text-ink-muted;
+    }
+
+    /* ── Buttons (app shell). Navy primary inverts to light-on-dark in dark
+         mode so it doesn't sink into the canvas. ── */
+    .bs-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-ink-soft;
+    }
+
+    .bs-btn-primary {
+        @apply bs-btn bg-navy text-white hover:bg-navy-hover dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white;
+    }
+
+    .bs-btn-secondary {
+        @apply bs-btn bg-surface text-ink shadow-[0_0_0_1px_rgb(var(--bs-input-line))] hover:bg-surface-muted;
+    }
+
+    .bs-btn-danger {
+        @apply bs-btn bg-red-600 text-white hover:bg-red-700;
+    }
+
+    .bs-btn-ghost {
+        @apply bs-btn text-ink-soft hover:bg-surface-muted hover:text-ink;
+    }
+
+    /* ── Form fields: taller, hairline border, navy focus ring. ── */
+    .bs-label {
+        @apply mb-1.5 block text-sm font-medium text-ink-soft;
+    }
+
+    .bs-input {
+        @apply block w-full rounded-lg border-0 bg-surface px-3.5 py-2.5 text-[0.95rem] text-ink shadow-[0_0_0_1px_rgb(var(--bs-input-line))] placeholder:text-ink-muted focus:shadow-none focus:outline-none focus:ring-2 focus:ring-navy disabled:bg-surface-muted dark:focus:ring-ink-soft;
+    }
+
+    .bs-input-error {
+        @apply mt-1.5 text-sm text-red-600 dark:text-red-400;
+    }
+
+    /* ── Tables: no header tint or caps, hairline row dividers. ── */
+    .bs-table {
+        @apply w-full border-collapse text-left text-[0.95rem];
+    }
+
+    .bs-table thead th {
+        @apply whitespace-nowrap border-b border-line px-6 py-3 text-sm font-medium text-ink-soft;
+    }
+
+    .bs-table tbody td {
+        @apply px-6 py-3.5 text-ink;
+    }
+
+    .bs-table tbody tr + tr td {
+        @apply border-t border-line;
+    }
+
+    .bs-table tbody tr {
+        @apply transition-colors hover:bg-surface-muted/60;
+    }
+
+    /* ── Tabs: plain text with a dark underline on the active one. ── */
+    .bs-tabs {
+        @apply flex gap-2 overflow-x-auto border-b border-line;
+    }
+
+    .bs-tab {
+        @apply -mb-px whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-[0.95rem] font-medium text-ink-soft transition-colors hover:text-ink;
+    }
+
+    .bs-tab-active {
+        @apply border-ink text-ink;
+    }
+
+    /* ── Badges: soft pills with no outline. ── */
+    .bs-badge {
+        @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+
+    /* ── Initials avatar. ── */
+    .bs-avatar {
+        @apply inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-surface-muted text-[0.8rem] font-semibold tracking-wide text-slate-700 dark:text-slate-300;
+    }
+
+    /* ── Brand wordmark. ── */
+    .bs-brand {
+        @apply inline-flex items-center gap-2 font-display text-[1.35rem] font-semibold tracking-display text-ink;
+    }
+}
+
+/* Mobile viewport height fix (pages with full-height layouts). */
+.full-height {
+    height: calc(var(--vh, 1vh) * 100);
+}
